@@ -581,4 +581,19 @@ $("copy").addEventListener("click",function(){var b=this,txt=$("mail").textConte
 })();
 </script>
 
+<script id="wy-ref">(function(){
+/* Tag Google Play links with an install referrer so the app's analytics can tell where an install came from. */
+var k="wy-ref",r=null,q=location.search;
+try{
+ var u=new URLSearchParams(q),src=u.get("utm_source");
+ if(u.get("gclid")||u.get("gbraid")||u.get("wbraid")){r="utm_source=google_ads&utm_medium=cpc&utm_campaign="+(u.get("utm_campaign")||"site");}
+ else if(src){r="utm_source="+encodeURIComponent(src)+"&utm_medium="+encodeURIComponent(u.get("utm_medium")||"referral")+"&utm_campaign="+encodeURIComponent(u.get("utm_campaign")||"site");}
+}catch(e){}
+try{if(r){sessionStorage.setItem(k,r)}else{r=sessionStorage.getItem(k)}}catch(e){}
+if(!r)r="utm_source=withyuri_site&utm_medium=web&utm_campaign=site";
+var ref="&referrer="+encodeURIComponent(r);
+function tag(){var a=document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id=com.japanesewithyuri.android"]');
+ for(var i=0;i<a.length;i++){var h=a[i].getAttribute("href");if(h.indexOf("&referrer=")<0)a[i].setAttribute("href",h+ref);}}
+tag();document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("a");if(t)tag();},true);
+})();</script>
 </body></html>
