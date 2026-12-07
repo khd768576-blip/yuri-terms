@@ -46,12 +46,14 @@ vi:["Không tìm thấy trang","Trang bạn tìm không tồn tại hoặc đã 
 id:["Halaman tidak ditemukan","Halaman yang kamu cari tidak ada atau sudah dipindahkan.","Kembali ke beranda"],
 th:["ไม่พบหน้านี้","หน้าที่คุณกำลังหาไม่มีอยู่หรือถูกย้ายไปแล้ว","กลับหน้าแรก"],
 tl:["Hindi mahanap ang page","Wala na ang page na hinahanap mo, o nailipat na ito.","Bumalik sa home"],
-zt:["找不到這個頁面","你要找的頁面不存在，或已經移到別的地方。","回到首頁"]};
+zt:["找不到這個頁面","你要找的頁面不存在，或已經移到別的地方。","回到首頁"],
+my:["စာမျက်နှာ မတွေ့ပါ","ရှာနေတဲ့ စာမျက်နှာ မရှိတော့ပါ ဒါမှမဟုတ် တခြားနေရာကို ပြောင်းသွားပါပြီ။","ပင်မစာမျက်နှာသို့"],
+ne:["पृष्ठ भेटिएन","तपाईँले खोज्नुभएको पृष्ठ छैन वा अन्तै सारिएको छ।","गृहपृष्ठमा फर्कनुहोस्"]};
 var saved=null;try{saved=localStorage.getItem("wy-lang")}catch(e){}
 function detect(){var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
  for(var i=0;i<ls.length;i++){var l=(ls[i]||"").toLowerCase();
   if(l.indexOf("ko")===0)return"ko";if(l.indexOf("vi")===0)return"vi";if(l.indexOf("id")===0||l.indexOf("in")===0)return"id";if(l.indexOf("th")===0)return"th";
-  if(l.indexOf("fil")===0||l.indexOf("tl")===0)return"tl";if(l==="zh-tw"||l==="zh-hk"||l.indexOf("zh-hant")===0)return"zt";if(l.indexOf("en")===0)return"en";}
+  if(l.indexOf("fil")===0||l.indexOf("tl")===0)return"tl";if(l.indexOf("my")===0)return"my";if(l.indexOf("ne")===0)return"ne";if(l==="zh-tw"||l==="zh-hk"||l.indexOf("zh-hant")===0)return"zt";if(l.indexOf("en")===0)return"en";}
  return"en";}
 var l=(saved&&T[saved])?saved:detect();
 var x=T[l];document.documentElement.lang=({zt:"zh-Hant-TW",tl:"fil"})[l]||l;
