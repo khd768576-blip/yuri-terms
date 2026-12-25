@@ -19,7 +19,7 @@ L = {  # site code: (html lang, og:locale, title, short description, headline wo
 }
 FONT = {"ne": "'FreeSans'", "my": "'Noto Sans Myanmar'", "zt": "'Noto Sans CJK TC'", "th": "'Loma'"}
 SITE = "https://withyuri.app"
-V = "1226"
+V = "1226b"
 FREE = {"en":"FREE","ko":"무료","vi":"Miễn phí","id":"Gratis","th":"ฟรี","tl":"Libre","zt":"免費","my":"အခမဲ့","ne":"निःशुल्क"}
 T = json.JSONDecoder().raw_decode((lambda h: h[h.index("var T={") + 6:])(open(os.path.join(ROOT, "home.html"), encoding="utf-8").read()))[0]   # the strengths come from the homepage texts (k2p, k3h)
 

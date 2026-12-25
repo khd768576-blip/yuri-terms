@@ -21,10 +21,10 @@
 <meta property="og:title" content="일본어 JLPT·JFT 모의고사 · Yuri">
 <meta property="og:description" content="무료 JLPT N5~N1 모의고사 25회·JFT 18회 · 합격 예측·약점 분석 · 9개 언어 해설">
 <meta property="og:url" content="https://withyuri.app/ko/">
-<meta property="og:image" content="https://withyuri.app/og/ko.jpg?v=1226">
+<meta property="og:image" content="https://withyuri.app/og/ko.jpg?v=1226b">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://withyuri.app/og/ko.jpg?v=1226">
+<meta name="twitter:image" content="https://withyuri.app/og/ko.jpg?v=1226b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://withyuri.app/#org","name":"Japanese with Yuri","url":"https://withyuri.app/","logo":"https://withyuri.app/s/icon.png","email":"support@withyuri.app","sameAs":["https://play.google.com/store/apps/details?id=com.japanesewithyuri.android","https://www.youtube.com/@JapaneseWithYuriTV","https://www.tiktok.com/@japanese_with_yuri"]},{"@type":"WebSite","@id":"https://withyuri.app/#site","name":"Japanese with Yuri","url":"https://withyuri.app/","publisher":{"@id":"https://withyuri.app/#org"}},{"@type":"MobileApplication","name":"Japanese with Yuri","operatingSystem":"ANDROID","applicationCategory":"EducationalApplication","url":"https://play.google.com/store/apps/details?id=com.japanesewithyuri.android","installUrl":"https://play.google.com/store/apps/details?id=com.japanesewithyuri.android","inLanguage":["en","ko","vi","id","th","fil","zh-TW","my","ne"],"description":"Japanese learning app: real-format JLPT and JFT-Basic mock tests with estimated score, pass chance and weak-spot analysis, plus word and grammar quizzes and conversation practice from N5 to N1.","publisher":{"@id":"https://withyuri.app/#org"}}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script id="wy-preload">(function(){var l=null;try{l=localStorage.getItem("wy-lang")}catch(e){}
@@ -339,9 +339,9 @@ footer{border-top:1px solid var(--rule);padding-block:40px 48px;font-size:13px;c
 .fshot.pair{align-items:flex-start}.fshot.pair .phone{width:min(230px,42vw);flex:none}.fshot.pair .phone+.phone{margin-left:-28px;margin-top:48px}
 
 /* ===== phone layout (Dec 26 2026): one column, upright screens cropped inside cards, download bar ===== */
-.hcard,.mcta{display:none}
+.mcta{display:none}
 @media (max-width:859px){
-  .hero{padding-block:68px 0}
+  .hero{padding-block:68px 30px}
   .hero .wrap{text-align:center}
   .hgrid{display:block;margin-top:14px}
   .title{writing-mode:horizontal-tb;font-size:25px;letter-spacing:.12em;line-height:1.3}
@@ -355,35 +355,33 @@ footer{border-top:1px solid var(--rule);padding-block:40px 48px;font-size:13px;c
   .copy p .sn{display:inline;text-wrap:inherit}.copy p .sn::after{content:" "}
   .copy .rise{animation-delay:.1s!important;animation-duration:.6s}
   .cta{padding:15px 26px 15px 22px;border-radius:16px;margin-top:4px}
-  .stage{height:408px;margin:22px auto 0;max-width:400px;overflow:hidden;overflow-x:visible;overflow-y:clip}
-  .stage .phone{right:auto;left:50%;width:min(258px,66vw);margin-left:calc(min(258px,66vw) / -2 + 30px);animation:phoneM .9s var(--ease) .25s forwards;transform:translateY(40px)}
-  .hcard{display:block;position:absolute;z-index:2;left:max(2px,calc(50% - 176px));top:196px;width:min(140px,36vw);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -8px rgba(27,38,32,.45);background:#f7f3ea;transform:rotate(-6deg);opacity:0;animation:rise2 .7s var(--ease) .75s forwards}
-  .hcard img{display:block;width:100%;height:auto}
+  /* whole phones, nothing cut off or covered */
+  .stage{height:auto;margin:22px 0 0;display:flex;justify-content:center}
+  .stage .phone{position:relative;right:auto;width:min(248px,66vw);animation:phoneM .9s var(--ease) .25s forwards;transform:translateY(40px)}
   @keyframes phoneM{to{opacity:1;transform:none}}
-  @keyframes rise2{from{opacity:0;transform:translateY(18px) rotate(-6deg)}to{opacity:1;transform:rotate(-6deg)}}
   .perks{padding-block:20px 4px;position:relative;z-index:3}
   .try{padding-block:52px}
   .feats{padding-block:12px 32px}
   .feats .sec{margin-bottom:22px}
-  .feat{display:block;background:var(--card);border:1px solid var(--rule);border-radius:26px;padding:24px 20px 0;margin-top:14px;overflow:hidden;position:relative}
+  .feat{display:block;background:var(--card);border:1px solid var(--rule);border-radius:26px;padding:24px 20px 28px;margin-top:14px;overflow:hidden;position:relative}
   .feat:first-of-type{border-top:1px solid var(--rule)}
   .fk{font-size:74px;top:-8px;right:-4px;opacity:.09}
   .ftext h3{font-size:25px;padding-right:56px}
   .ftext p{font-size:15px;line-height:1.65;margin-top:10px}
   .ftext p .sn{text-wrap:pretty}
   .chips{gap:6px;margin-top:16px}.chips li{font-size:12.5px;padding:5px 11px;background:var(--paper)}
-  .fshot{margin-top:24px;height:330px;overflow:hidden;align-items:flex-start}
-  .fshot .phone{width:min(256px,72vw);transform:none;border-width:6px;box-shadow:0 20px 44px -18px rgba(27,38,32,.5)}
+  .fshot{margin-top:24px;align-items:center}
+  .fshot .phone{width:min(224px,60vw);transform:none;border-width:6px;box-shadow:0 20px 44px -18px rgba(27,38,32,.5)}
   .fshot.pair{gap:10px;margin-inline:-6px}.fshot.pair .phone{width:calc(50% - 5px);max-width:220px;border-width:5px;border-radius:24px}.fshot.pair .phone+.phone{margin:0}
-  .fshot.duo .rcard{display:none}   /* the report card is already in the first screen */
+  .fshot.duo{gap:12px;margin-inline:-6px}.fshot.duo .phone{width:calc(50% - 6px);max-width:220px;border-width:5px;border-radius:24px}
+  .fshot.duo .rcard{position:static;width:calc(50% - 6px);max-width:200px;transform:none;border-radius:8px}
   .nums{padding-block:56px}.ngrid{margin-top:26px}.ngrid div{padding:20px 16px}
   .levels{padding-block:56px 40px}.stairs{height:230px;margin-top:28px}
   .dday{padding-block:24px 24px}.dgrid{gap:26px}
-  .dshots{height:372px;overflow:hidden;margin-inline:-20px}
-  .dshots .phone{width:min(210px,52vw)}
-  .dshots .a{left:20px;transform:none}.dshots .b{right:20px;top:34px;transform:none}
+  .dshots{height:auto;display:flex;gap:12px;justify-content:center}
+  .dshots .phone{position:static;width:calc(50% - 6px);max-width:220px;transform:none;border-width:5px;border-radius:24px}
   .prog{padding-block:36px 40px;background:var(--paper-2)}.pgrid{gap:0}
-  .prog .fshot{margin-bottom:-40px}
+  .prog .fshot{margin-top:28px}
   .watch{padding-block:48px 40px}.wgrid{margin-top:20px;gap:10px}.wcard{padding:15px 16px}
   .biz{padding-block:10px 40px}
   .faq{padding-block:16px 48px}
@@ -398,7 +396,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 48px;font-size:13px;c
   .mcta em svg{width:14px;height:16px}.mcta em svg *{fill:#12241b}
   footer{padding-bottom:96px}
 }
-@media (max-width:859px) and (prefers-reduced-motion:reduce){.stage .phone,.hcard{opacity:1;transform:none;animation:none!important}.mcta{transition:none}}
+@media (max-width:859px) and (prefers-reduced-motion:reduce){.stage .phone{opacity:1;transform:none;animation:none!important}.mcta{transition:none}}
 </style>
 
 </head><body>
@@ -426,7 +424,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 48px;font-size:13px;c
       </div>
       <div class="stage">
         <div class="note"><div class="jp"><small>ごうかくよそく</small>合格<br>予測</div><p data-i="hn">Finish a mock test and see your estimated score and pass chance right away.</p><hr></div>
-        <div class="hcard" aria-hidden="true"><img data-k="card" alt="" width="540" height="960" loading="lazy"></div><div class="phone"><img data-k="je_res" alt="" width="540" height="1168" fetchpriority="high"></div>
+        <div class="phone"><img data-k="je_res" alt="" width="540" height="1168" fetchpriority="high"></div>
       </div>
     </div>
     <div class="scroll"><i></i><span>Scroll</span></div>
@@ -678,7 +676,7 @@ $("qnext").onclick=function(){qi=(qi+1)%Q.length;renderQ()};
 function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function brk(x){return esc(x).replace(/([.!?])\s+(?=\S)/g,"$1\n").replace(/([。！？])(?=\S)/g,"$1\n").split("\n").map(function(t){return'<span class="sn">'+t+"</span>"}).join("")}
 function set(l){cur=l;document.documentElement.lang={zt:"zh-Hant-TW",tl:"fil"}[l]||l;var t=T[l];
- document.querySelectorAll("img[data-k]").forEach(function(im){im.src="/hp/"+l+"/"+im.getAttribute("data-k")+".webp?v=1226"});
+ document.querySelectorAll("img[data-k]").forEach(function(im){im.src="/hp/"+l+"/"+im.getAttribute("data-k")+".webp?v=1226b"});
  document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");if(t[k]==null)return;if(e.hasAttribute("data-html"))e.innerHTML=t[k];else if(e.tagName==="P")e.innerHTML=brk(t[k]);else e.textContent=t[k];});
  $("lang").innerHTML=t.b+"&nbsp;▾";try{localStorage.setItem("wy-lang",l)}catch(e){}
  /* Dec 21 2026: the address shows the language (/ko/ ...), so a copied link previews in that language (KakaoTalk, LINE, ...) */
