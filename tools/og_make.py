@@ -19,7 +19,9 @@ L = {  # site code: (html lang, og:locale, title, short description, headline wo
 }
 FONT = {"ne": "'FreeSans'", "my": "'Noto Sans Myanmar'", "zt": "'Noto Sans CJK TC'", "th": "'Loma'"}
 SITE = "https://withyuri.app"
-V = "1221"
+V = "1226"
+FREE = {"en":"FREE","ko":"무료","vi":"Miễn phí","id":"Gratis","th":"ฟรี","tl":"Libre","zt":"免費","my":"အခမဲ့","ne":"निःशुल्क"}
+T = json.JSONDecoder().raw_decode((lambda h: h[h.index("var T={") + 6:])(open(os.path.join(ROOT, "home.html"), encoding="utf-8").read()))[0]   # the strengths come from the homepage texts (k2p, k3h)
 
 def b64(p, mime): return f"data:{mime};base64," + base64.b64encode(open(os.path.join(ROOT, p), "rb").read()).decode()
 
@@ -37,16 +39,18 @@ body{{width:1200px;height:630px;overflow:hidden;position:relative;background:#F4
 .big{{margin-top:44px;font:800 128px/0.95 'Inter',sans-serif;letter-spacing:-5px;color:#2F6F55;white-space:nowrap}}
 .big i{{font-style:normal;color:#C9A44C;margin:0 6px}}
 .w{{margin-top:14px;font-size:62px;font-weight:800;line-height:1.15;letter-spacing:-1px}}
-.d{{margin-top:20px;width:600px;font-size:27px;font-weight:500;line-height:1.4;color:#3E4B44;word-break:keep-all}}
+.fr{{display:inline-block;vertical-align:.18em;margin-left:18px;padding:.12em .5em .16em;border-radius:.4em;background:#C9A44C;color:#fff;font-size:.5em;font-weight:800;line-height:1.3;letter-spacing:0}}
+.d{{margin-top:26px;width:650px;padding:0;list-style:none;font-size:30px;font-weight:650;line-height:1.35;color:#24332B;word-break:keep-all}}
+.d li{{display:flex;gap:14px;align-items:flex-start;margin-top:12px}}.d li i{{flex:none;width:36px;height:36px;margin-top:2px;border-radius:50%;background:#2F6F55;color:#fff;font:800 21px/36px Inter,sans-serif;text-align:center}}
 .ph{{position:absolute;right:70px;top:50px;width:290px;border:9px solid #141C17;border-radius:40px;overflow:hidden;background:#EEF2EE;box-shadow:0 40px 70px -24px rgba(10,30,20,.55)}}
 .ph img{{display:block;width:100%}}
 </style></head><body><div class=bg></div><div class=bg2></div>
 <div class=l><div class=br><img src="{b64('s/icon.png','image/png')}">Japanese with Yuri</div>
-<div class=big>JLPT<i>·</i>JFT</div><div class=w>{html.escape(word)}</div><div class=d>{html.escape(desc)}</div></div>
+<div class=big>JLPT<i>·</i>JFT</div><div class=w>{html.escape(word)}<b class=fr>{html.escape(FREE[lang])}</b></div><ul class=d>{"".join(f"<li><i>✓</i><span>{html.escape(x)}</span></li>" for x in ("JLPT N5–N1 × 25 · JFT-Basic × 18", T[lang]["k2p"], T[lang]["k3h"]))}</ul></div>
 <div class=ph><img src="{b64(f'hp/{lang}/je_res.webp','image/webp')}"></div></body></html>"""
 
 FIT = """()=>{const w=document.querySelector('.w'),d=document.querySelector('.d');let f=62;while((w.scrollWidth>640||w.getBoundingClientRect().height>62*1.15*1.05)&&f>34){f-=2;w.style.fontSize=f+'px'}
-let g=27;while(d.getBoundingClientRect().height>27*1.4*3+4&&g>20){g-=1;d.style.fontSize=g+'px'}return [f,g]}"""
+let g=30;while((d.getBoundingClientRect().bottom>600||[...d.querySelectorAll("span")].some(x=>x.getBoundingClientRect().height>g*1.35*2.2))&&g>20){g-=1;d.style.fontSize=g+"px"}return [f,g]}"""
 
 def page(lang):
     s = open(os.path.join(ROOT, "home.html"), encoding="utf-8").read()
