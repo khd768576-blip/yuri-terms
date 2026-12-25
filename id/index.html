@@ -355,7 +355,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 48px;font-size:13px;c
   .copy p .sn{display:inline;text-wrap:inherit}.copy p .sn::after{content:" "}
   .copy .rise{animation-delay:.1s!important;animation-duration:.6s}
   .cta{padding:15px 26px 15px 22px;border-radius:16px;margin-top:4px}
-  .stage{height:408px;margin:22px auto 0;max-width:400px;overflow:hidden}
+  .stage{height:408px;margin:22px auto 0;max-width:400px;overflow:hidden;overflow-x:visible;overflow-y:clip}
   .stage .phone{right:auto;left:50%;width:min(258px,66vw);margin-left:calc(min(258px,66vw) / -2 + 30px);animation:phoneM .9s var(--ease) .25s forwards;transform:translateY(40px)}
   .hcard{display:block;position:absolute;z-index:2;left:max(2px,calc(50% - 176px));top:196px;width:min(140px,36vw);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -8px rgba(27,38,32,.45);background:#f7f3ea;transform:rotate(-6deg);opacity:0;animation:rise2 .7s var(--ease) .75s forwards}
   .hcard img{display:block;width:100%;height:auto}
@@ -395,7 +395,7 @@ footer{border-top:1px solid var(--rule);padding-block:40px 48px;font-size:13px;c
   .mcta b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mcta small{display:block;font-size:11px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mcta em{flex:none;display:flex;align-items:center;gap:7px;font-style:normal;font-weight:700;font-size:14px;background:#8fd0ae;color:#12241b;border-radius:12px;padding:12px 14px}
-  .mcta em svg{width:14px;height:16px}
+  .mcta em svg{width:14px;height:16px}.mcta em svg *{fill:#12241b}
   footer{padding-bottom:96px}
 }
 @media (max-width:859px) and (prefers-reduced-motion:reduce){.stage .phone,.hcard{opacity:1;transform:none;animation:none!important}.mcta{transition:none}}
