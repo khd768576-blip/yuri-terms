@@ -67,6 +67,11 @@ def page(lang):
     s = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{img}">', s, count=1)
     s = re.sub(r'<meta name="twitter:image" content="[^"]*">', f'<meta name="twitter:image" content="{img}">', s, count=1)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s, count=1)
+    # Dec 26 2026: search results showed the English title and text for every language
+    if lang != "en":
+        s = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{html.escape(title)}{"" if "Yuri" in title else " · Yuri"}</title>', s, count=1)
+        s = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{e(desc)}">', s, count=1)
+    s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{loc}">', s, count=1)
     if '<meta property="og:locale"' not in s:
         s = s.replace('<meta property="og:type"', f'<meta property="og:locale" content="{loc}">\n<meta property="og:type"', 1)
     alt = "".join(f'<link rel="alternate" hreflang="{L[k][0]}" href="{SITE}/{"" if k == "en" else k + "/"}">\n' for k in L) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/">\n'
