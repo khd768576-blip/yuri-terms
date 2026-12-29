@@ -66,25 +66,20 @@ B = [['All 115 mock tests','모의고사 115회 전부','Trọn 115 đề thi th
  ['Weak-point training','약점 맞춤 훈련','Luyện điểm yếu','Latihan titik lemah','ฝึกจุดอ่อน','Pagsasanay sa mahihinang bahagi','弱點加強訓練','အားနည်းချက် လေ့ကျင့်ခန်း','कमजोर पक्ष अभ्यास']]
 for n, v in enumerate(B): X[f'zb{n}'] = v
 BEN = ''.join(f'<li data-i="zb{n}">{v[0]}</li>' for n, v in enumerate(B))
-SEC = f"""<!--premium--><section class="prem pad" id="premium"><div class="wrap">
-  <div class="zhk">
-    <div class="zht"><span class="zt jp rv">Yuri Premium</span><h2 class="rv d1" data-i="zhook">{X['zhook'][0]}</h2><ul class="zben rv d2">{BEN}</ul></div>
-    <div class="zpass"><span class="zgk jp" aria-hidden="true">合格</span><img class="zrep" data-k="card" alt="" width="540" height="960" loading="lazy"></div>
+# sample score report: the same words as in the app (118 = 42 + 38 + 38)
+X.update({"zrep": ["Result report · example", "결과 리포트 · 예시", "Báo cáo kết quả · ví dụ", "Laporan hasil · contoh", "รายงานผล · ตัวอย่าง", "Ulat ng resulta · halimbawa", "成績報告 · 範例", "ရလဒ် အစီရင်ခံစာ · ဥပမာ", "नतिजा रिपोर्ट · उदाहरण"], "zrep_ok": ["Pass range", "합격권", "Trong vùng đỗ", "Zona lulus", "อยู่ในเกณฑ์ผ่าน", "Pasado", "合格範圍", "အောင်မှတ်အတွင်း", "उत्तीर्ण दायरा"], "zrep_s": ["/ 180 · N3 pass mark 95", "/ 180 · N3 합격선 95", "/ 180 · điểm đỗ N3 95", "/ 180 · batas lulus N3 95", "/ 180 · เกณฑ์ผ่าน N3 95", "/ 180 · pasang marka sa N3: 95", "/ 180 · N3 合格線 95", "/ 180 · N3 အောင်မှတ် 95", "/ 180 · N3 उत्तीर्णाङ्क 95"], "zs_lk": ["Language knowledge", "언어지식", "Kiến thức ngôn ngữ", "Pengetahuan Bahasa", "ความรู้ทางภาษา", "Kaalaman sa Wika", "語言知識", "ဘာသာစကား အသိပညာ", "भाषा ज्ञान"], "zs_rd": ["Reading", "독해", "Đọc hiểu", "Membaca", "การอ่าน", "Pagbasa", "讀解", "စာဖတ်ခြင်း", "पढेर बुझ्ने"], "zs_ls": ["Listening", "청해", "Nghe hiểu", "Menyimak", "การฟัง", "Pakikinig", "聽解", "နားထောင်ခြင်း", "सुनेर बुझ्ने"]})
+SEC = f"""<!--premium--><section class="prem" id="premium">
+  <div class="zhero"><canvas id="zrain" aria-hidden="true"></canvas><div class="zorb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.3 3.6L12 5.5l4.2 6.1L20.5 8l-1.7 10H5.2z"/></svg></div>
+    <div class="zttl"><h2>Yuri <span>Premium</span></h2><p data-i="zhook">{X['zhook'][0]}</p></div></div>
+  <div class="wrap zwr"><div class="zmain">
+    <ul class="zben rv">{BEN}</ul>
+    <div class="zrp rv d1"><div class="zrh"><span data-i="zrep">{X['zrep'][0]}</span><b data-i="zrep_ok">{X['zrep_ok'][0]}</b></div><div class="zrs mono"><strong>118</strong> <span data-i="zrep_s">{X['zrep_s'][0]}</span></div>
+      <div class="zw" style="--w:70%"><i></i><span data-i="zs_lk">{X['zs_lk'][0]}</span><b class="mono">42/60</b></div><div class="zw" style="--w:63%"><i></i><span data-i="zs_rd">{X['zs_rd'][0]}</span><b class="mono">38/60</b></div><div class="zw" style="--w:63%"><i></i><span data-i="zs_ls">{X['zs_ls'][0]}</span><b class="mono">38/60</b></div></div>
+    <div class="zbuy rv"><span class="zotag" data-i="o1">{X['o1'][0]}</span><span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span><strong data-zp="3"></strong><small id="zrn"></small><div class="zbig" id="zbig" role="timer"></div></div>
+    <ul class="zot rv d1"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li><li><span data-i="pj">{en['pj']}</span><b data-zp="4"></b></li></ul>
   </div>
-  <div class="zbuy rv">
-    <div class="zpx">
-      <span class="zotag" data-i="o1">{X['o1'][0]}</span>
-      <span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span>
-      <strong data-zp="3"></strong>
-      <small id="zrn"></small>
-    </div>
-    <div class="zsd">
-      <div class="zbig jp" id="zbig" role="timer"></div>
-      <ul class="zot"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li><li><span data-i="pj">{en['pj']}</span><b data-zp="4"></b></li></ul>
-    </div>
-  </div>
-  <p class="zfr rv" data-i="zone1">{X['zone1'][0]}</p>
-</div></section><!--/premium-->
+  <p class="zfr rv" data-i="zone1">{X['zone1'][0]}</p></div>
+</section><!--/premium-->
 """
 CSS = open('tools/premium.css', encoding='utf-8').read()
 JS = '''/*premium-js*/
@@ -93,11 +88,26 @@ var ZMON=%s;
 function zSoon(l,d){var a=ZSOON.split("-");d=d||new Date(+a[0],a[1]-1,1);if(l==="vi")return"tháng "+(d.getMonth()+1)+"/"+d.getFullYear();if(ZMON[l])return d.getFullYear()+" "+ZMON[l][d.getMonth()];return d.toLocaleDateString({zt:"zh-Hant-TW",tl:"fil",th:"th-TH-u-ca-gregory-nu-latn"}[l]||l,{year:"numeric",month:"long"})}
 function zPaint(){var t=T[cur],left=ZAT-Date.now(),on=ZAT>0&&left>0,b=$("zbig");if(!b)return;
  var d=Math.floor(left/864e5),p=function(x){return String(x).padStart(2,"0")},ck=p(Math.floor(left%%864e5/36e5))+":"+p(Math.floor(left%%36e5/6e4))+":"+p(Math.floor(left%%6e4/1e3));
- b.className="zbig jp"+(on?" n":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":zSoon(cur);
+ b.className="zbig"+(on?" n mono":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":zSoon(cur);
  
  var z=$("zpill"),s=document.createElement("span");z.textContent="Premium";s.textContent=on?(d>0?"D-"+d:"D-DAY"):ZAT>0?t.znow:t.zsoon.replace("{0}",zSoon(cur));z.append(s);
  clearTimeout(zt0);if(on)zt0=setTimeout(zPaint,1000-Date.now()%%1000)}
 function zSet(){document.querySelectorAll("[data-zp]").forEach(function(e){e.textContent=ZP[cur][+e.getAttribute("data-zp")]});$("zrn").textContent=T[cur].zrn.replace("{0}",ZP[cur][2]);zPaint()}
+/* kana rain, as on the app's Premium screen: 30 fps, only while it is on the screen; a still picture for reduced motion */
+(function(){var c=document.getElementById("zrain"),x=c&&c.getContext("2d");if(!x)return;
+ var K="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン",G=["合格","文法","単語","漢字","読解","聴解","模試","実力","毎日","復習","日本語","練習"],dp=Math.min(2,devicePixelRatio||1),CW=17*dp,LH=22*dp,FA=2600,W,H,nc,nr,cell=[],dr=[],run=0,last=0,acc=0,vis=0,red=matchMedia("(prefers-reduced-motion: reduce)").matches,F=18*dp+'px "Noto Sans JP","Hiragino Sans",sans-serif';
+ function R(n){return Math.floor(Math.random()*n)}function k(n){for(var s="";n-->0;)s+=K[R(K.length)];return s}
+ function seq(){return k(3+R(6))+G[R(G.length)]+k(1+R(4))}function drop(i,y){return{c:i,y:y,q:seq(),s:.7+Math.random()*.45}}
+ function size(){var r=c.getBoundingClientRect();if(!r.width||(W===Math.round(r.width*dp)&&H===Math.round(r.height*dp)))return;W=c.width=Math.round(r.width*dp);H=c.height=Math.round(r.height*dp);nc=Math.floor(W/CW)+1;nr=Math.ceil(H/LH)+1;cell=new Array(nc*nr).fill(null);dr=[];
+  for(var i=0;i<nc;i++){dr.push(drop(i,Math.random()<.5?Math.random()*nr:-Math.random()*nr*1.5));if(Math.random()<.4)dr.push(drop(i,-Math.random()*nr*2))}
+  var t=performance.now();for(i=0;i<nc*nr;i++)if(Math.random()<.3)cell[i]={h:K[R(K.length)],t:t-Math.random()*FA*.8};paint(t,0)}
+ function paint(t,d){x.clearRect(0,0,W,H);x.font=F;x.fillStyle="#7DE0B8";for(var i=0;i<cell.length;i++){var o=cell[i];if(!o)continue;var g=1-(t-o.t)/FA;if(g<=0){cell[i]=null;continue}x.globalAlpha=g*g*.85;x.fillText(o.h,i%%nc*CW,Math.floor(i/nc)*LH)}
+  x.globalAlpha=1;x.fillStyle="#F0FFF8";if(d)dr.forEach(function(o){var a=Math.floor(o.y);o.y+=d/130*o.s;var b=Math.floor(o.y);for(var r=a+1;r<=b;r++)if(r>=0&&r<nr){if(!o.q)o.q=seq();cell[r*nc+o.c]={h:o.q[0],t:t};x.fillStyle="#7DE0B8";x.fillText(o.q[0],o.c*CW,r*LH);x.fillStyle="#F0FFF8";o.q=o.q.slice(1)}
+   if(o.y>=0&&o.y<nr&&o.q)x.fillText(o.q[0],o.c*CW,(b+1)*LH);if(o.y>=nr+2){var n=drop(o.c,-(2+Math.random()*nr*1.6));o.y=n.y;o.q=n.q;o.s=n.s}})}
+ function loop(t){if(!run)return;acc+=t-last;last=t;if(acc>=33){paint(t,Math.min(80,acc));acc=0}requestAnimationFrame(loop)}
+ function sync(){var on=vis&&!document.hidden&&!red;if(on&&!run){run=1;last=performance.now();acc=0;requestAnimationFrame(loop)}else if(!on)run=0}
+ size();addEventListener("resize",size);document.addEventListener("visibilitychange",sync);
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis)size();sync()}).observe(c);else{vis=1;sync()}})();
 /*/premium-js*/
 ''' 
 import datetime
