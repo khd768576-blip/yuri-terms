@@ -74,30 +74,26 @@ X.update({"fa2s": ["Pass coach", "합격 코치", "Huấn luyện viên đỗ th
 X['zmn'] = ['JLPT 90 · JFT-Basic 25'] * 9
 X['zj3'] = [T[l][K.index('p3m')] for l in T]
 sp = lambda k, tag='span': f'<{tag} data-i="{k}">{X[k][0]}</{tag}>'
-bar = lambda k, w, v, c='': f'<div class="zw{c}" style="--w:{w}%">{sp(k)}<b class="mono">{v}</b><i></i></div>'
-# the reason for the fail in the sample: 48 + 17 + 39 = 104 is over the N3 pass mark (95), but reading is under its own minimum (19)
-X['gb1'] = [X['fpc_b_sec'][i].replace('{0}', X['zs_rd'][i]).replace('{1}', '19').replace('{2}', '2') for i in range(9)]
-X['fsub_p'][6] = '考場上不再出現\n沒見過的題型'
-for k in ('fpc_b_sec', 'fpc_cut', 'fpc_okc', 'fpc_today', 'fpc_t1', 'fpc_t2', 'fpc_under', 'fwk_cta', 'ffree', 'fj1', 'fj2', 'fj3', 'fj4', 'fj_ok', 'fj_rs'): X.pop(k, None)
-kick = lambda k: f'<span class="zki" data-i="{k}">{X[k][0]}</span>'
-BOOKS = ''.join(f'<li{" class=lv" if i < 5 else ""}>{b}</li>' for i, b in enumerate(['N5', 'N4', 'N3', 'N2', 'N1', '助詞', '動詞', '形容詞', '副詞', '助数詞', '接続詞', 'こそあど', '敬語', '擬音語', '慣用句']))
-FEAT = f"""<div class="zft">
-    <article class="zro rv"><div>{kick('fa2s')}<h3 data-i="fpc_h_sec">{X['fpc_h_sec'][0]}</h3><p class="zwhy" data-i="gb1">{X['gb1'][0]}</p></div>
-      <div class="zvi"><div class="zrs"><strong class="mono">104</strong><span>{sp('zrep_s')}<b data-i="fpc_fail">{X['fpc_fail'][0]}</b></span></div>{bar('zs_lk', 80, '48/60')}{bar('zs_rd', 28, '17/60', ' bad')}{bar('zs_ls', 65, '39/60')}<small data-i="zrep">{X['zrep'][0]}</small></div></article>
-    <article class="zro rv"><div>{kick('fwk_t')}<h3 data-i="gh2">{X['gh2'][0]}</h3></div>
-      <div class="zvi">{bar('fw1', 38, '38%')}{bar('fw2', 55, '55%')}{bar('fw3', 82, '82%', ' off')}</div></article>
-    <article class="zro rv"><div>{kick('zmk')}<h3 data-i="fsub_p">{X['fsub_p'][0]}</h3></div>
-      <div class="zvi zvs"><strong class="mono">115</strong><p data-i="zmn">{X['zmn'][0]}</p></div></article>
-    <article class="zro rv"><div>{kick('fc2s')}<h3 data-i="gh4">{X['gh4'][0]}</h3><p class="zau" data-i="fc3">{X['fc3'][0]}</p></div>
-      <ul class="zbk jp" lang="ja">{BOOKS}</ul></article>
-  </div>
+X.update({
+ 'gf_c': ['Pass forecast · today\'s plan','합격 예측 · 오늘의 플랜','Dự đoán đỗ · kế hoạch hôm nay','Prediksi lulus · rencana hari ini','พยากรณ์ผลสอบ · แผนวันนี้','Hula sa pagpasa · plano ngayong araw','合格預測 · 今天的計畫','အောင်မြင်နိုင်ခြေ · ဒီနေ့ အစီအစဉ်','उत्तीर्ण अनुमान · आजको योजना'],
+ 'gf_w': ['Only the types you often miss','자주 틀리는 유형만 집중','Chỉ tập trung dạng hay sai','Fokus pada tipe yang sering salah','เน้นเฉพาะแบบที่ผิดบ่อย','Tutok sa mga uring madalas mong mali','專攻常錯的題型','မှားတတ်တဲ့ အမျိုးအစားကိုပဲ အာရုံစိုက်','धेरै गल्ती हुने प्रकारमा मात्र केन्द्रित'],
+ 'gf_h': ['Keep going, even after mistakes','틀려도 계속 풀기','Sai vẫn làm tiếp được','Salah pun tetap lanjut','ผิดก็ทำต่อได้เลย','Tuloy lang kahit magkamali','答錯也能繼續','မှားလည်း ဆက်ဖြေနိုင်','गल्ती भए पनि जारी राख्न मिल्ने'],
+ 'gf_a': ['Nothing breaks your focus','끊김 없이 집중','Học liền mạch, không gián đoạn','Belajar tanpa terputus','เรียนต่อเนื่องไม่มีสะดุด','Walang abala sa pag-aaral','專心學習不中斷','အနှောင့်အယှက်မရှိ လေ့လာ','बाधाबिना पढाइ']})
+IC = {'zb0': '<path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 9l1.5 1.5L13.5 8M9 15h6"/>',
+ 'zb1': '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.500 6.5 8.500 8.500 1.500-2 1.500-2 8.500-1.500V5c-3.500-.5-6.500 0-8.500 1.500zM12 6.500V20"/>',
+ 'fa2s': '<path d="M5 20.500V4M5 4.500h12.500l-2.500 4 2.500 4H5"/>',
+ 'fwk_t': '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".6"/>',
+ 'zb3': '<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>',
+ 'zb2': '<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>'}
+IC['zb1'] = '<path d="M12 6.500C9.800 5.200 7 4.700 3.500 5v13.500c3.500-.3 6.300.200 8.500 1.500 2.200-1.300 5-1.800 8.500-1.500V5c-3.500-.300-6.300.200-8.500 1.500zM12 6.500V20"/>'
+for k in ('fpc_b_sec', 'fpc_h_sec', 'fpc_cut', 'fpc_okc', 'fpc_today', 'fpc_t1', 'fpc_t2', 'fpc_under', 'fpc_fail', 'fwk_cta', 'fsub_p', 'ffree', 'fj1', 'fj2', 'fj3', 'fj4', 'fj_ok', 'fj_rs', 'fw1', 'fw2', 'fw3', 'gh2', 'gh4', 'g6', 'g115', 'zmk', 'fc2s', 'zrep', 'zrep_ok', 'zrep_s', 'zs_lk', 'zs_rd', 'zs_ls', 'zb4'): X.pop(k, None)
+FEAT = '<ul class="zft">' + ''.join(f'<li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true">{IC[t]}</svg><h3 data-i="{t}">{X[t][0]}</h3><p data-i="{u}">{X[u][0]}</p></li>' for t, u in (('zb0', 'zmn'), ('zb1', 'fc3'), ('fa2s', 'gf_c'), ('fwk_t', 'gf_w'), ('zb3', 'gf_h'), ('zb2', 'gf_a'))) + f"""</ul>
   <div class="zjf rv" id="jftpass"><div><h3>JFT <span>Pass</span></h3><p class="zjs" data-i="fsub_jf">{X['fsub_jf'][0]}</p><ul class="zben">{sp('zj25', 'li')}{sp('zb2', 'li')}</ul></div>
     <div class="zjb"><div class="zjp"><strong data-zp="4"></strong>{sp('zj3')}</div><small data-i="fpl_j3s">{X['fpl_j3s'][0]}</small></div></div>"""
 SEC = f"""<!--premium--><section class="prem" id="premium">
   <div class="zrw" aria-hidden="true"><canvas id="zrain"></canvas></div><div class="zhero"><div class="zorb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.3 3.6L12 5.5l4.2 6.1L20.5 8l-1.7 10H5.2z"/></svg></div>
     <div class="zttl"><h2>Yuri <span>Premium</span></h2><p data-i="zhook">{X['zhook'][0]}</p></div></div>
   <div class="wrap zwr"><div class="zmain">
-    <ul class="zben rv">{BEN}</ul>
     <div class="zbuy rv"><span class="zotag" data-i="o1">{X['o1'][0]}</span><span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span><strong data-zp="3"></strong><small id="zrn"></small><div class="zbig" id="zbig" role="timer"></div></div>
     <ul class="zot rv d1"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li></ul>
   </div>
