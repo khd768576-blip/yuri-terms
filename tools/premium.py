@@ -58,11 +58,17 @@ X['zmk'] = ['Mock tests','모의고사','Đề thi thử','Simulasi ujian','ข�
 X['zrn'] = ['Renews yearly at {0} · cancel anytime','다음 해부터 {0}에 자동 갱신 · 언제든 해지','Tự động gia hạn mỗi năm với giá {0} · hủy bất cứ lúc nào','Diperpanjang otomatis tiap tahun {0} · bisa dibatalkan kapan saja','ต่ออายุอัตโนมัติปีละ {0} · ยกเลิกได้ทุกเมื่อ','Awtomatikong renewal taon-taon sa {0} · puwedeng kanselahin anumang oras','隔年起以 {0} 自動續訂・可隨時取消','နောက်နှစ်မှစ၍ {0} ဖြင့် အလိုအလျောက် သက်တမ်းတိုး · အချိန်မရွေး ပယ်ဖျက်နိုင်','अर्को वर्षदेखि {0} मा स्वतः नवीकरण · जुनसुकै बेला रद्द']
 for l in T: T[l][K.index('a8')] += (' ' if l not in ('zt', 'th') else '\n' if l == 'th' else '') + T[l][K.index('znote')]
 en['a8'] = T['en'][K.index('a8')]
-X['zhook'] = ['Before the real test,\ntake it 115 times.','진짜 시험 전에,\n115번 먼저.','Trước khi thi thật,\nhãy thi thử 115 lần.','Sebelum ujian asli,\ncoba dulu 115 kali.','ก่อนสอบจริง\nลองสอบก่อน 115 ครั้ง','Bago ang totoong exam,\nsubukan muna nang 115 beses.','正式考試前，\n先考 115 次。','တကယ့်စာမေးပွဲမတိုင်ခင်\n115 ကြိမ် အရင်ဖြေကြည့်ပါ။','वास्तविक परीक्षाअघि\n115 पटक अभ्यास परीक्षा दिनुहोस्।']
-X['zadd'] = ['No ads · unlimited hearts · 15 textbooks','광고 없음 · 하트 무제한 · 교재 15권','Không quảng cáo · tim không giới hạn · 15 giáo trình','Tanpa iklan · nyawa tanpa batas · 15 buku','ไม่มีโฆษณา · หัวใจไม่จำกัด · ตำรา 15 เล่ม','Walang ads · walang limitasyong puso · 15 aklat','沒有廣告・愛心無限・課本 15 本','ကြော်ငြာမပါ၊ အသည်း အကန့်အသတ်မရှိ၊ စာအုပ် 15 အုပ်','विज्ञापन छैन · असीमित मुटु · 15 पुस्तक']
+X['zhook'] = ['Straight to passing.\nNothing in the way.','합격까지,\n막힘없이.','Tiến tới ngày đỗ,\nkhông vướng bận.','Menuju lulus,\ntanpa hambatan.','ไปให้ถึงวันสอบผ่าน\nแบบไม่มีสะดุด','Tungo sa pagpasa,\nwalang hadlang.','一路到合格，\n暢行無阻。','အောင်မြင်ရေးဆီသို့\nအတားအဆီးမရှိ။','उत्तीर्ण हुने बाटोमा\nकुनै रोकतोक छैन।']
+B = [['All 115 mock tests','모의고사 115회 전부','Trọn 115 đề thi thử','Semua 115 simulasi ujian','ข้อสอบจำลองครบ 115 ชุด','Lahat ng 115 mock test','模擬考 115 回全部開放','စမ်းသပ်စာမေးပွဲ 115 စုံလုံး','सबै 115 नमुना परीक्षा'],
+ ['All 15 textbooks','교재 15권 전권','Trọn bộ 15 giáo trình','Semua 15 buku','ตำราครบ 15 เล่ม','Lahat ng 15 aklat','課本 15 本全部開放','စာအုပ် 15 အုပ်လုံး','सबै 15 पुस्तक'],
+ ['No ads','광고 없음','Không quảng cáo','Tanpa iklan','ไม่มีโฆษณา','Walang ads','沒有廣告','ကြော်ငြာမပါ','विज्ञापन छैन'],
+ ['Unlimited hearts','하트 무제한','Tim không giới hạn','Nyawa tanpa batas','หัวใจไม่จำกัด','Walang limitasyong puso','愛心無限','အသည်း အကန့်အသတ်မရှိ','असीमित मुटु'],
+ ['Weak-point training','약점 맞춤 훈련','Luyện điểm yếu','Latihan titik lemah','ฝึกจุดอ่อน','Pagsasanay sa mahihinang bahagi','弱點加強訓練','အားနည်းချက် လေ့ကျင့်ခန်း','कमजोर पक्ष अभ्यास']]
+for n, v in enumerate(B): X[f'zb{n}'] = v
+BEN = ''.join(f'<li data-i="zb{n}">{v[0]}</li>' for n, v in enumerate(B))
 SEC = f"""<!--premium--><section class="prem pad" id="premium"><div class="wrap">
   <div class="zhk">
-    <div class="zht"><span class="zt jp rv">Yuri Premium</span><h2 class="rv d1" data-i="zhook">{X['zhook'][0]}</h2><p class="zad rv d2" data-i="zadd">{X['zadd'][0]}</p></div>
+    <div class="zht"><span class="zt jp rv">Yuri Premium</span><h2 class="rv d1" data-i="zhook">{X['zhook'][0]}</h2><ul class="zben rv d2">{BEN}</ul></div>
     <div class="zpass"><span class="zgk jp" aria-hidden="true">合格</span><img class="zrep" data-k="card" alt="" width="540" height="960" loading="lazy"></div>
   </div>
   <div class="zbuy rv">

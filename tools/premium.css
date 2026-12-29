@@ -2,8 +2,8 @@
 .prem{--gold:#e8cb8a;background:#10271e;color:#f6f1e3;padding-block:76px 64px;overflow:hidden}
 .zt{display:block;font-size:19px;font-weight:700;color:var(--gold)}
 .prem h2{margin:16px 0 0;font-size:clamp(38px,11.2vw,84px);line-height:1.12;font-weight:750;letter-spacing:-.045em;white-space:pre-line}
-.zad{margin:18px 0 0;font-size:clamp(15.5px,4.2vw,20px);line-height:1.6;color:#c3d1c7}
-.zpass{position:relative;height:clamp(430px,122vw,560px);margin-top:10px}
+.zben{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:11px}.zben li{position:relative;padding-left:32px;font-size:clamp(18px,5vw,25px);line-height:1.4;font-weight:650;letter-spacing:-.015em}.zben li::before{content:"";position:absolute;left:3px;top:.42em;width:15px;height:8px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg)}
+.zpass{position:relative;height:clamp(430px,122vw,560px);margin-top:14px}
 .zgk{position:absolute;left:50%;top:4%;transform:translateX(-50%);font-size:clamp(190px,57vw,300px);line-height:1;font-weight:900;color:#1f4a39;white-space:nowrap;letter-spacing:-.04em}
 .zrep{position:absolute;left:50%;top:15%;width:min(62vw,270px);height:auto;border-radius:10px;transform:translateX(-50%) rotate(-5deg);box-shadow:0 30px 50px -18px rgba(0,0,0,.6);transition:transform .9s var(--ease)}
 .zpass:hover .zrep{transform:translateX(-50%) rotate(-1deg) scale(1.03)}
@@ -20,10 +20,10 @@
 .zfr{margin:28px auto 0;text-align:center;font-size:15px;line-height:1.6;color:#c3d1c7;text-wrap:balance}
 .nnote{margin:18px 0 0;font-size:14px;color:#b9c2bb}.nnote:empty{display:none}
 .zpill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:650;color:var(--green-deep);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-variant-numeric:tabular-nums}.zpill span{font-weight:500}
-html[lang=vi] .prem h2,html[lang=id] .prem h2,html[lang=en] .prem h2{font-size:clamp(33px,9.6vw,70px)}html[lang=fil] .prem h2{font-size:clamp(25px,7vw,52px)}
-html[lang=my] .prem h2,html[lang=ne] .prem h2{font-size:clamp(22px,6.1vw,44px);line-height:1.55;letter-spacing:0}html[lang=th] .prem h2{font-size:clamp(29px,8.2vw,58px);line-height:1.5;letter-spacing:0}
+html[lang=vi] .prem h2,html[lang=id] .prem h2,html[lang=en] .prem h2{font-size:clamp(31px,9vw,66px)}html[lang=fil] .prem h2{font-size:clamp(33px,9.4vw,70px)}
+html[lang=my] .prem h2,html[lang=ne] .prem h2{font-size:clamp(28px,8vw,56px);line-height:1.55;letter-spacing:0}html[lang=th] .prem h2{font-size:clamp(29px,8.2vw,58px);line-height:1.5;letter-spacing:0}
 html[lang=my] .zbig:not(.n),html[lang=ne] .zbig:not(.n),html[lang=th] .zbig:not(.n){line-height:1.6;font-size:clamp(28px,8vw,44px)}
 html[lang=id] .zpx strong,html[lang=vi] .zpx strong,html[lang=my] .zpx strong,html[lang=ne] .zpx strong,html[lang=en] .zpx strong{font-size:clamp(48px,14.2vw,104px)}
 @media (min-width:860px){.prem{padding-block:110px 90px}.zhk{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:30px}.zt{font-size:24px}.zpass{height:620px;margin:0 0 44px}.zgk{font-size:290px;top:120px;left:54%}.zrep{width:330px;top:14px;left:54%}
-.zbuy{grid-template-columns:1.45fr 1fr;border-radius:36px}.zpx{padding:46px 0 42px 50px}.zyr{font-size:24px}.zsd{padding:46px 44px 40px;display:flex;flex-direction:column;justify-content:center}.zot span{font-size:16px}.zot b{font-size:20px}.zfr{font-size:16px}}
+.zben{margin-top:32px;gap:14px}.zbuy{grid-template-columns:1.45fr 1fr;border-radius:36px}.zpx{padding:46px 0 42px 50px}.zyr{font-size:24px}.zsd{padding:46px 44px 40px;display:flex;flex-direction:column;justify-content:center}.zot span{font-size:16px}.zot b{font-size:20px}.zfr{font-size:16px}}
 /*/premium*/
