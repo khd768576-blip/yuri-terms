@@ -7,7 +7,7 @@ import json, os, re, html, asyncio, base64
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the line under a link card: messengers cut anything longer than about two short lines (owner, Dec 26 2026: only the core)
-CARD = {'en': '43 free mock tests · pass chance', 'ko': '무료 모의고사 43회 · 합격 예측', 'vi': '43 đề thi thử miễn phí', 'id': '43 simulasi ujian gratis', 'th': 'ข้อสอบจำลองฟรี 43 ชุด', 'tl': '43 libreng mock test', 'zt': '免費模擬考 43 回 · 合格預測', 'my': 'အခမဲ့ စမ်းသပ်စာမေးပွဲ 43 စုံ', 'ne': '43 निःशुल्क नमुना परीक्षा'}
+CARD = {'en': 'JLPT·JFT mock tests · pass chance', 'ko': 'JLPT·JFT 모의고사 · 합격 예측', 'vi': 'Đề thi thử JLPT·JFT', 'id': 'Simulasi ujian JLPT·JFT', 'th': 'ข้อสอบจำลอง JLPT·JFT', 'tl': 'JLPT·JFT mock test', 'zt': 'JLPT·JFT 模擬考 · 合格預測', 'my': 'JLPT·JFT စမ်းသပ်စာမေးပွဲ', 'ne': 'JLPT·JFT नमुना परीक्षा'}
 L = {  # site code: (html lang, og:locale, title, short description, headline word)
  "en": ("en", "en_US", "Japanese with Yuri: JLPT & JFT", "Free: 25 JLPT N5–N1 mock tests + 18 JFT-Basic · pass chance & weak spots", "Mock tests"),
  "ko": ("ko", "ko_KR", "일본어 JLPT·JFT 모의고사 · Yuri", "무료 JLPT N5~N1 모의고사 25회·JFT 18회 · 합격 예측·약점 분석 · 9개 언어 해설", "모의고사"),
