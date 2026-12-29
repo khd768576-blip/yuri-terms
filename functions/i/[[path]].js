@@ -11,7 +11,7 @@ const T = {
   tl: ["Mag-aral tayo ng Japanese!", "I-install at awtomatiko tayong magiging magkaibigan"],
   zt: ["一起學日文吧！", "安裝後就會自動成為好友"],
   my: ["ဂျပန်စာ အတူတူ လေ့လာကြရအောင်!", "ထည့်သွင်းလိုက်ရင် အလိုအလျောက် သူငယ်ချင်း ဖြစ်သွားပါမယ်"],
-  ne: ["सँगै जापानी भाषा सिकौं!", "इन्स्टल गर्नुहोस्, हामी आफैं साथी बन्नेछौं"]
+  ne: ["सँगै जापानी भाषा सिकौँ!", "इन्स्टल गर्नुहोस्, हामी आफैँ साथी बन्नेछौँ"]
 };
 const HTML = { tl: "fil", zt: "zh-Hant-TW" }, OG = { en: "en_US", ko: "ko_KR", vi: "vi_VN", id: "id_ID", th: "th_TH", tl: "tl_PH", zt: "zh_TW", my: "my_MM", ne: "ne_NP" };
 const BOT = /bot\b|bot\/|crawl|spider|scrap|preview|facebookexternalhit|facebookcatalog|og-reader|whatsapp|viber|line-poker|telegram|slack|discord|embed/i;
