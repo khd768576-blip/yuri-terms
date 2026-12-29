@@ -5,13 +5,13 @@
 .zrw{position:absolute;inset:0}.zrw canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;opacity:.5}
 .zwr{position:relative;z-index:2}
 .prem .mono{font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
-.zhero{position:relative;height:clamp(500px,132vw,600px);background:radial-gradient(62% 24% at 50% 80%,#0B110Fee 55%,transparent 100%),radial-gradient(60% 46% at 50% 40%,#0F2A22e6 0%,transparent 100%)}
-.zorb{position:absolute;left:50%;top:38%;width:156px;height:156px;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2}
+.zhero{position:relative;padding:64px 20px 0;background:radial-gradient(62% 30% at 50% 82%,#0B110Fee 55%,transparent 100%),radial-gradient(60% 60% at 50% 42%,#0F2A22e6 0%,transparent 100%)}
+.zorb{position:relative;margin:0 auto 22px;width:148px;height:148px;display:grid;place-items:center;z-index:2}
 .zorb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,var(--k-m) 75%,var(--k-m2) 90%,transparent);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));animation:zspin 5s linear infinite}
 .zorb::after{content:"";position:absolute;inset:16px;z-index:-1;border-radius:50%;background:#0D1F1A;border:1px solid #7DE0B833;box-shadow:0 0 44px #7DE0B826 inset,0 0 56px #5CC8E022}
 .zorb svg{width:54px;height:54px;stroke:var(--k-m3);fill:#7DE0B81a;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 10px #7DE0B866)}
 @keyframes zspin{to{transform:rotate(1turn)}}
-.zttl{position:absolute;left:20px;right:20px;bottom:14px;z-index:3;text-align:center}
+.zttl{position:relative;z-index:3;text-align:center}
 .zttl h2{margin:0;font-size:clamp(44px,12.6vw,84px);line-height:1.1;font-weight:800;letter-spacing:-.035em;color:var(--k-ink)}
 .zttl h2 span{background:linear-gradient(120deg,var(--k-m3),var(--k-m2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .zttl p{margin:10px 0 0;font-size:clamp(17px,4.7vw,22px);line-height:1.5;color:var(--k-mut)}
@@ -43,9 +43,9 @@
 .zpill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:650;color:var(--green-deep);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-variant-numeric:tabular-nums}.zpill span{font-weight:500}
 html[lang=my] .prem :is(.zben li,.zttl p,.zbig,.zotag,h3,.zft p,.zjs),html[lang=ne] .prem :is(.zben li,.zttl p,.zbig,.zotag,h3,.zft p,.zjs),html[lang=th] .prem :is(.zben li,.zttl p,.zbig,.zotag,h3,.zft p,.zjs){line-height:1.7;letter-spacing:0}
 @media (min-width:920px){.prem{--zx:calc(50% - 440px);padding-block:84px 72px}
-.zhero{position:absolute;inset:0;height:auto;background:radial-gradient(330px 300px at calc(50% - 240px) 178px,#123129 0%,transparent 100%),radial-gradient(460px 470px at calc(50% - 240px) 330px,#0B110F 62%,transparent 100%)}
-.zorb{left:calc(var(--zx) + 200px);top:112px;width:132px;height:132px;transform:translateX(-50%)}.zorb::after{inset:12px}.zorb svg{width:44px;height:44px}
-.zttl{left:var(--zx);right:auto;top:266px;bottom:auto;width:400px}.zttl h2{font-size:64px;white-space:nowrap}.zttl p{font-size:20px;line-height:1.5;text-wrap:balance}
+.zhero{position:absolute;inset:0;padding:0;background:radial-gradient(330px 300px at calc(50% - 240px) 178px,#123129 0%,transparent 100%),radial-gradient(460px 470px at calc(50% - 240px) 330px,#0B110F 62%,transparent 100%)}
+.zorb{position:absolute;margin:0;left:calc(var(--zx) + 200px);top:112px;width:132px;height:132px;transform:translateX(-50%)}.zorb::after{inset:12px}.zorb svg{width:44px;height:44px}
+.zttl{position:absolute;left:var(--zx);top:266px;width:400px}.zttl h2{font-size:64px;white-space:nowrap}.zttl p{font-size:20px;line-height:1.5;text-wrap:balance}
 .zwr{z-index:3;padding-inline:0;max-width:880px}.zmain{grid-template-columns:400px 400px;justify-content:space-between;gap:14px 0;align-items:start;margin:0}
 .zben li{font-size:19px}
 .zbuy{grid-column:2;grid-row:1;padding:30px 26px 26px}.zbuy>strong{font-size:70px}.zbig.n{font-size:42px}.zot{grid-column:2;grid-row:2;padding:2px 24px}.zfr{margin-top:34px}
