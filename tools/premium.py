@@ -41,88 +41,35 @@ for l in P:
     assert abs(f(P[l][2]) - f(P[l][3]) - f(SV[l][0])) < .01 and abs(12 * f(P[l][0]) - f(SV[l][1])) < .01, l
     P[l] = P[l][:5] + SV[l]
 E_ = T['en']; en = dict(zip(K, E_)); en.update({k: v[0] for k, v in X.items()}); en['n4'] = 'mock tests'
-def tile(big, lab, free, cls=''):   # free: a number / N5 or a text key
-    fr = f'<span data-i="{free}">{en[free]}</span>' if free in K else free
-    return f'<li class="{cls}"><b>{big}</b><span class="zl" data-i="{lab}">{en.get(lab, lab)}</span><em><i data-i="zf">{en["zf"]}</i>: {fr}</em></li>'
-TILES = ''.join([tile('115','n4','6','w'), tile('15','r6','x6'), tile('0','r9','x9'), tile('∞','r8','7'), tile('∞','r7','1'), tile('N5<u>–</u>N1','zkq','N5','t')])
-FREE = ''.join(f'<li><b>{n}</b><span data-i="{k}"></span></li>' for n, k in (('9,661','n1'),('2,136','n2'),('1,032','n3'))) + ''.join(f'<li class="c"><i class="ck"></i><span data-i="{k}">{en[k]}</span></li>' for k in ('r2','r3'))
-SEC = f"""<!--premium--><section class="prem pad" id="premium">
-  <div class="wrap">
-    <div class="ztop">
-      <div>
-        <div class="eyebrow rv" data-i="ze">{en['ze']}</div>
-        <h2 class="sec rv d1" data-i="zh">{en['zh']}</h2>
-        <p class="lead rv d2" data-i="zl">{en['zl']}</p>
-      </div>
-      <div class="zcard rv d2" id="zcd" role="timer"><div class="zin">
-        <div class="zbr jp"><span>Yuri Premium</span><span class="zw" aria-hidden="true">特別会員</span></div>
-        <div class="zbig jp" id="zbig"></div>
-        <div class="zft"><span id="zcl"></span><span class="zclock" id="zclock"></span></div>
-      </div></div>
+def first(l):   # the first sentence of the lead: "... stay free."
+    return re.split(r'(?<=[.。။।])\s*|\n', T[l][K.index('zl')])[0]
+X['zone1'] = [first(l) for l in T]
+X['zmk'] = ['Mock tests','모의고사','Đề thi thử','Simulasi ujian','ข้อสอบจำลอง','Mock test','模擬考','စမ်းသပ်စာမေးပွဲ','नमुना परीक्षा']
+X['zrn'] = ['Renews yearly at {0} · cancel anytime','다음 해부터 {0}에 자동 갱신 · 언제든 해지','Tự động gia hạn mỗi năm với giá {0} · hủy bất cứ lúc nào','Diperpanjang otomatis tiap tahun {0} · bisa dibatalkan kapan saja','ต่ออายุอัตโนมัติปีละ {0} · ยกเลิกได้ทุกเมื่อ','Awtomatikong renewal taon-taon sa {0} · puwedeng kanselahin anumang oras','隔年起以 {0} 自動續訂・可隨時取消','နောက်နှစ်မှစ၍ {0} ဖြင့် အလိုအလျောက် သက်တမ်းတိုး · အချိန်မရွေး ပယ်ဖျက်နိုင်','अर्को वर्षदेखि {0} मा स्वतः नवीकरण · जुनसुकै बेला रद्द']
+for l in T: T[l][K.index('a8')] += (' ' if l not in ('zt', 'th') else '\n' if l == 'th' else '') + T[l][K.index('znote')]
+en['a8'] = T['en'][K.index('a8')]
+SEC = f"""<!--premium--><section class="prem pad" id="premium"><div class="wrap">
+  <h2 class="zt jp rv">Yuri Premium</h2>
+  <div class="zbig jp rv d1" id="zbig" role="timer"></div>
+  <p class="zfr rv d2" data-i="zone1">{X['zone1'][0]}</p>
+  <ul class="zst rv">
+    <li><b class="jp">115</b><span data-i="zmk">{X['zmk'][0]}</span></li>
+    <li><b class="jp">0</b><span data-i="r9">{en['r9']}</span></li>
+    <li><b class="jp">∞</b><span data-i="r8">{en['r8']}</span></li>
+  </ul>
+  <div class="zbuy rv">
+    <div class="zpx">
+      <span class="zotag" data-i="o1">{X['o1'][0]}</span>
+      <span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span>
+      <strong data-zp="3"></strong>
+      <small id="zrn"></small>
+      <ul class="zot"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li><li><span data-i="pj">{en['pj']}</span><b data-zp="4"></b></li></ul>
     </div>
-    <div class="zfree rv"><h3 data-i="zfree">{X['zfree'][0]}</h3><ul>{FREE}</ul></div>
-    <div class="zvel rv">
-      <h3 class="jp">Premium</h3>
-      <ul class="ztiles">{TILES}</ul>
-      <div class="zoff">
-        <div><span class="zotag" data-i="o1">{X['o1'][0]}</span><b class="zoy" data-i="o2">{X['o2'][0]}</b>
-          <div class="zop"><s data-zp="2"></s><strong data-zp="3"></strong></div><span class="zosv" id="zosv"></span></div>
-        <ul><li data-i="o3">{X['o3'][0]}</li><li id="zo5"></li><li id="zo6"></li></ul>
-      </div>
-      <div class="zpl">
-        <div class="zone"><b data-i="p1m">{en['p1m']}</b><strong data-zp="0"></strong></div>
-        <div class="zone"><b data-i="p3m">{en['p3m']}</b><strong data-zp="1"></strong></div>
-      </div>
-      <div class="zjft"><div><b data-i="pj">{en['pj']}</b><small data-i="pjs">{en['pjs']}</small></div><strong data-zp="4"></strong></div>
-    </div>
-    <p class="znote rv" data-i="znote">{en['znote']}</p>
+    <div class="zphw"><div class="phone"><img data-k="je_res" alt="" width="540" height="1168" loading="lazy"></div></div>
   </div>
-</section><!--/premium-->
+</div></section><!--/premium-->
 """
-CSS = '''/*premium*/
-.prem{padding-block:90px 80px;background:linear-gradient(var(--paper),var(--paper-2) 60%,var(--paper));--gold:#e6c883;--g1:linear-gradient(100deg,#f7e7b8,#d9b266 45%,#f3dfa6 70%,#c99c4c);--vel:radial-gradient(130% 120% at 12% 0,#2c6a4f 0,transparent 52%),radial-gradient(90% 90% at 100% 100%,#1c4a38 0,transparent 60%),#0f241c}
-.ztop{display:grid;gap:34px;align-items:center}
-.zcard{border-radius:22px;padding:1px;background:linear-gradient(130deg,#f3dfa6,rgba(201,156,76,.25) 35%,rgba(201,156,76,.15) 65%,#e2bf74);box-shadow:0 34px 60px -30px rgba(15,36,28,.65);width:100%;max-width:440px;justify-self:center}
-.zin{position:relative;overflow:hidden;border-radius:21px;background:var(--vel);color:#f4eedd;aspect-ratio:1.62;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between}
-.zin::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 44%,rgba(255,244,210,.16) 50%,transparent 56%);transform:translateX(-60%);animation:zsheen 7s ease-in-out infinite}
-@keyframes zsheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
-.zbr{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:700;color:#f4eedd}.zw{font-size:12px;font-weight:400;letter-spacing:.28em;color:var(--gold);opacity:.85}
-.ztop>*{min-width:0}
-.zbig{display:flex;padding-bottom:.18em;margin-bottom:-.18em;align-items:baseline;gap:10px;font-weight:700;line-height:1.05;background:var(--g1);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(34px,11vw,56px);letter-spacing:-.01em;white-space:nowrap}
-.zbig.n{font-size:clamp(38px,11.4vw,54px);letter-spacing:.01em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}.zbig small{font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:0}
-.zft{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;color:#cfd9d0}.zclock{font-size:17px;font-weight:600;color:#f4eedd;font-variant-numeric:tabular-nums;letter-spacing:.06em;white-space:nowrap}
-.prem h3{margin:0;font-size:20px;font-weight:650;line-height:1.3}
-.zfree{margin-top:54px;padding:26px 22px;border-radius:24px;background:var(--card);border:1px solid var(--rule)}.zfree h3{color:var(--green-deep)}
-.zfree ul,.ztiles{list-style:none;margin:18px 0 0;padding:0}
-.zfree ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.zfree li b{display:block;font-size:27px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.zfree li span{font-size:14.5px;color:var(--ink-soft);overflow-wrap:anywhere}
-.zfree li.c{display:flex;align-items:center;gap:12px}.zfree li.c span{color:var(--ink);font-size:16px;font-weight:600}
-.ck{flex:none;width:14px;height:8px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg) translate(1px,-3px)}
-.zvel{margin-top:16px;padding:30px 20px 22px;border-radius:28px;background:var(--vel);color:#f4eedd}.zvel h3{font-size:26px;font-weight:700;background:var(--g1);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
-.ztiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.ztiles li{min-width:0}
-.ztiles b{display:block;font-size:46px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums}.ztiles .w{grid-column:1/-1}.ztiles .w b{font-size:clamp(84px,25vw,132px);line-height:.95;letter-spacing:-.05em}.ztiles .t b{font-size:33px;line-height:1.46}.ztiles u{text-decoration:none;opacity:.6;margin:0 1px}
-.zl{display:block;margin-top:6px;font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.ztiles em{display:block;margin-top:3px;font-style:normal;font-size:13.5px;line-height:1.45;color:#a7b8ae}.ztiles em i{font-style:normal}
-.zpl{display:grid;gap:10px;margin-top:12px}
-.zone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07)}
-.zone b,.zjft b{font-size:16px;font-weight:600}.zone strong,.zjft strong{font-size:21px;font-weight:700;white-space:nowrap}
-.zone em,.zone small{grid-column:1/-1;font-style:normal}.zone em{font-size:15px;font-weight:700}.zone small,.zjft small{font-size:13px;line-height:1.5}
-.zoff{margin-top:36px;padding:26px 22px;border-radius:22px;background:linear-gradient(120deg,#fbf0cf,#e9cd8d 55%,#dcb667);color:#1f271f;display:grid;gap:22px}
-.zotag{display:inline-block;padding:5px 12px;border-radius:999px;background:#143227;color:#f3dfa6;font-size:13.5px;font-weight:700;line-height:1.4}
-.zoy{display:block;margin-top:14px;font-size:18px;font-weight:650}
-.zop{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-top:2px}.zop s{font-size:19px;font-weight:600;color:#7a6a43;text-decoration-thickness:1.5px}.zop strong{font-size:clamp(42px,12.5vw,62px);line-height:1.1;font-weight:750;letter-spacing:-.035em;white-space:nowrap}
-.zosv{display:inline-block;margin-top:6px;font-size:16px;font-weight:700;color:#1f5a43}
-.zoff ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid rgba(31,39,31,.18);display:grid;gap:11px;align-content:center}.zoff li{position:relative;padding-left:24px;font-size:15px;line-height:1.5}.zoff li:empty{display:none}
-.zoff li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:6px;border-left:2.2px solid #2c6a4f;border-bottom:2.2px solid #2c6a4f;transform:rotate(-45deg)}
-.zy{background:linear-gradient(120deg,#f3e3b6,#dcb970);color:#20281f}.zy small{color:#4b4a33}
-.zjft{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding:16px 18px 4px;border-top:1px solid rgba(244,238,221,.14)}.zjft small{display:block;margin-top:3px;color:#a7b8ae}
-.nnote{margin:18px 0 0;font-size:14px;color:#b9c2bb}.nnote:empty{display:none}
-.znote{margin:20px 0 0;font-size:13px;line-height:1.7;color:var(--ink-soft);max-width:80ch}
-.zpill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:650;color:var(--green-deep);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-variant-numeric:tabular-nums}.zpill span{font-weight:500}
-html[lang=my] .zbig,html[lang=ne] .zbig,html[lang=th] .zbig{line-height:1.45;font-size:clamp(30px,9vw,46px)}html[lang=my] .zbig.n,html[lang=ne] .zbig.n,html[lang=th] .zbig.n{line-height:1.05;font-size:clamp(38px,11.4vw,54px)}
-@media (min-width:860px){.ztop{grid-template-columns:1.1fr 1fr;gap:64px}.zcard{max-width:460px;justify-self:end}.zfree{padding:32px 38px;margin-top:70px}.zfree ul{grid-template-columns:repeat(5,auto);justify-content:space-between;align-items:center}
-.zvel{padding:44px 38px 30px}.ztiles{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px 30px;align-items:start}.ztiles .w{grid-column:auto;grid-row:1/3;align-self:center}.ztiles .w b{font-size:clamp(120px,13vw,168px)}.ztiles .w .zl{font-size:21px}.ztiles .t{grid-column:span 2}.ztiles b{font-size:58px}.ztiles .t b{font-size:46px;line-height:1.33}.zoff{grid-template-columns:1fr 1.1fr;gap:44px;padding:34px 36px;margin-top:46px}.zoff ul{border-top:0;border-left:1px solid rgba(31,39,31,.18);padding:0 0 0 38px}.zpl{grid-template-columns:1fr 1fr;margin-top:12px}.zone{padding:20px 22px;align-content:center}}
-@media (prefers-reduced-motion:reduce){.zin::after{display:none}}
-/*/premium*/
-'''
+CSS = open('tools/premium.css', encoding='utf-8').read()
 JS = '''/*premium-js*/
 var ZP=%s,ZAT=%s,ZSOON="%s",zt0=0;
 var ZMON=%s;
@@ -130,10 +77,10 @@ function zSoon(l,d){var a=ZSOON.split("-");d=d||new Date(+a[0],a[1]-1,1);if(l===
 function zPaint(){var t=T[cur],left=ZAT-Date.now(),on=ZAT>0&&left>0,b=$("zbig");if(!b)return;
  var d=Math.floor(left/864e5),p=function(x){return String(x).padStart(2,"0")},ck=p(Math.floor(left%%864e5/36e5))+":"+p(Math.floor(left%%36e5/6e4))+":"+p(Math.floor(left%%6e4/1e3));
  b.className="zbig jp"+(on?" n":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":zSoon(cur);
- $("zcl").textContent=on?t.zu:ZAT>0?t.znow:t.zcs;$("zclock").textContent="";$("zcd").className=$("zcd").className.replace(/ ?tick/g,"")+(on?" tick":"");
+ 
  var z=$("zpill"),s=document.createElement("span");z.textContent="Premium";s.textContent=on?(d>0?"D-"+d:"D-DAY"):ZAT>0?t.znow:t.zsoon.replace("{0}",zSoon(cur));z.append(s);
  clearTimeout(zt0);if(on)zt0=setTimeout(zPaint,1000-Date.now()%%1000)}
-function zSet(){document.querySelectorAll("[data-zp]").forEach(function(e){e.textContent=ZP[cur][+e.getAttribute("data-zp")]});var t=T[cur],q=ZP[cur];$("zosv").textContent=t.o4.replace("{0}",q[5]);$("zo5").textContent=t.o5.replace("{0}",q[6]);$("zo6").textContent=t.o6.split("{0}").join(q[2]);zPaint()}
+function zSet(){document.querySelectorAll("[data-zp]").forEach(function(e){e.textContent=ZP[cur][+e.getAttribute("data-zp")]});$("zrn").textContent=T[cur].zrn.replace("{0}",ZP[cur][2]);zPaint()}
 /*/premium-js*/
 ''' 
 import datetime
