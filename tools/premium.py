@@ -41,32 +41,43 @@ for l in P:
     assert abs(f(P[l][2]) - f(P[l][3]) - f(SV[l][0])) < .01 and abs(12 * f(P[l][0]) - f(SV[l][1])) < .01, l
     P[l] = P[l][:5] + SV[l]
 E_ = T['en']; en = dict(zip(K, E_)); en.update({k: v[0] for k, v in X.items()}); en['n4'] = 'mock tests'
-def first(l):   # the first sentence of the lead: "... stay free."
-    return re.split(r'(?<=[.。။।])\s*|\n', T[l][K.index('zl')])[0]
-X['zone1'] = [first(l) for l in T]
+# grammar: only the quizzes are free; the explanations are in the textbooks (unit 1 free). Never write "grammar lessons are free" (owner, 2026-12-29)
+X['zone1'] = ['Word and kanji lessons and every conversation stay free.','단어·한자 학습과 모든 회화는 계속 무료예요.','Bài học từ vựng, kanji và mọi bài hội thoại vẫn miễn phí.','Pelajaran kosakata, kanji, dan semua percakapan tetap gratis.','บทเรียนคำศัพท์ คันจิ และบทสนทนาทั้งหมดยังเรียนได้ฟรี','Libre pa rin ang mga aralin sa bokabularyo at kanji at ang lahat ng usapan.','單字、漢字課程和所有會話依然免費。','စကားလုံး၊ ခန်းဂျိ သင်ခန်းစာတွေနဲ့ စကားပြောအားလုံးက ဆက်ပြီး အခမဲ့ပါ။','शब्द, कान्जीका पाठ र सबै कुराकानी निःशुल्क नै रहन्छन्।']
+A8 = {'en':'No. With ads, these stay free: word and kanji lessons from N5 to N1, grammar quizzes, every conversation and automatic review. You also keep one JLPT mock test per level, one JFT-Basic mock test and Unit 1 of every textbook. The grammar explanations are in the textbooks, so from Unit 2 on they need Premium. Your study records stay as they are.',
+'ko':'아니요. N5부터 N1까지 단어·한자 학습, 문법 문제, 모든 회화, 자동 복습은 광고와 함께 계속 무료예요. JLPT 모의고사는 레벨마다 1회, JFT-Basic 모의고사 1회, 모든 교재의 1과도 무료예요. 문법 설명은 교재에 있어서 2과부터는 Premium이 필요해요. 지금까지의 학습 기록은 그대로 남아요.',
+'vi':'Không phải vậy. Bài học từ vựng, kanji từ N5 đến N1, bài tập ngữ pháp, mọi bài hội thoại và ôn tập tự động vẫn miễn phí, có quảng cáo. Bạn vẫn có 1 đề thi thử JLPT cho mỗi cấp, 1 đề JFT-Basic và Bài 1 của mọi giáo trình. Phần giải thích ngữ pháp nằm trong giáo trình nên từ Bài 2 cần Premium. Lịch sử học của bạn được giữ nguyên.',
+'id':'Tetap gratis. Pelajaran kosakata dan kanji dari N5 sampai N1, kuis tata bahasa, semua percakapan, dan ulasan otomatis tetap gratis dengan iklan. Anda juga mendapat 1 simulasi ujian JLPT per level, 1 simulasi JFT-Basic, dan Bab 1 dari setiap buku. Penjelasan tata bahasa ada di dalam buku, jadi mulai Bab 2 perlu Premium. Catatan belajar Anda tidak berubah.',
+'th':'ยังฟรีอยู่ บทเรียนคำศัพท์และคันจิตั้งแต่ N5 ถึง N1 แบบฝึกไวยากรณ์ บทสนทนาทั้งหมด และการทบทวนอัตโนมัติยังเรียนได้ฟรีโดยมีโฆษณา\nนอกจากนี้ยังทำข้อสอบจำลอง JLPT ได้ระดับละ 1 ชุด JFT-Basic 1 ชุด และเรียนบทที่ 1 ของตำราทุกเล่มได้ฟรี\nคำอธิบายไวยากรณ์อยู่ในตำรา ตั้งแต่บทที่ 2 จึงต้องใช้ Premium\nบันทึกการเรียนที่ผ่านมายังอยู่เหมือนเดิม',
+'tl':'Libre pa rin. Libre, na may ads, ang mga aralin sa bokabularyo at kanji mula N5 hanggang N1, ang mga grammar quiz, ang lahat ng usapan at ang awtomatikong balik-aral. Libre rin ang 1 JLPT mock test bawat level, 1 JFT-Basic mock test at ang Aralin 1 ng bawat aklat. Nasa mga aklat ang paliwanag sa gramatika, kaya mula Aralin 2 ay kailangan ng Premium. Mananatili ang lahat ng tala ng pag-aaral mo.',
+'zt':'可以繼續免費使用。N5 到 N1 的單字、漢字課程、文法測驗、所有會話和自動複習都免費（有廣告）。每級 1 回 JLPT 模擬考、1 回 JFT-Basic 模擬考和每本課本的第 1 課也免費。文法說明收錄在課本裡，因此第 2 課起需要 Premium。目前的學習紀錄會原樣保留。',
+'my':'ဆက်သုံးလို့ ရပါတယ်။ N5 ကနေ N1 အထိ စကားလုံး၊ ခန်းဂျိ သင်ခန်းစာတွေ၊ သဒ္ဒါ ပဟေဠိ၊ စကားပြောအားလုံးနဲ့ အလိုအလျောက် ပြန်လေ့ကျင့်ခြင်းက ကြော်ငြာပါပြီး အခမဲ့ပါ။ အဆင့်တစ်ခုစီရဲ့ JLPT စမ်းသပ်စာမေးပွဲ 1 စုံ၊ JFT-Basic 1 စုံနဲ့ စာအုပ်တိုင်းရဲ့ သင်ခန်းစာ 1 လည်း အခမဲ့ပါ။ သဒ္ဒါ ရှင်းလင်းချက်တွေက စာအုပ်ထဲမှာ ရှိလို့ သင်ခန်းစာ 2 ကစပြီး Premium လိုပါတယ်။ အခုထိ လေ့လာထားတဲ့ မှတ်တမ်းတွေ မပြောင်းလဲပါဘူး။',
+'ne':'पाइन्छ। N5 देखि N1 सम्म शब्द र कान्जीका पाठ, व्याकरण क्विज, सबै कुराकानी र स्वचालित पुनरावलोकन विज्ञापनसहित निःशुल्क नै रहन्छन्। हरेक तहको 1 सेट JLPT नमुना परीक्षा, 1 सेट JFT-Basic र हरेक पुस्तकको पाठ 1 पनि निःशुल्क छन्। व्याकरणको व्याख्या पुस्तकमा छ, त्यसैले पाठ 2 देखि Premium चाहिन्छ। अहिलेसम्मको सिकाइ अभिलेख जस्ताको तस्तै रहन्छ।'}
+for l in T:
+    T[l][K.index('a8')] = A8[l]; T[l][K.index('zl')] = X['zone1'][list(T).index(l)]; T[l][K.index('r1')] = ''   # the old wording must not stay in the page
 X['zmk'] = ['Mock tests','모의고사','Đề thi thử','Simulasi ujian','ข้อสอบจำลอง','Mock test','模擬考','စမ်းသပ်စာမေးပွဲ','नमुना परीक्षा']
 X['zrn'] = ['Renews yearly at {0} · cancel anytime','다음 해부터 {0}에 자동 갱신 · 언제든 해지','Tự động gia hạn mỗi năm với giá {0} · hủy bất cứ lúc nào','Diperpanjang otomatis tiap tahun {0} · bisa dibatalkan kapan saja','ต่ออายุอัตโนมัติปีละ {0} · ยกเลิกได้ทุกเมื่อ','Awtomatikong renewal taon-taon sa {0} · puwedeng kanselahin anumang oras','隔年起以 {0} 自動續訂・可隨時取消','နောက်နှစ်မှစ၍ {0} ဖြင့် အလိုအလျောက် သက်တမ်းတိုး · အချိန်မရွေး ပယ်ဖျက်နိုင်','अर्को वर्षदेखि {0} मा स्वतः नवीकरण · जुनसुकै बेला रद्द']
 for l in T: T[l][K.index('a8')] += (' ' if l not in ('zt', 'th') else '\n' if l == 'th' else '') + T[l][K.index('znote')]
 en['a8'] = T['en'][K.index('a8')]
+X['zhook'] = ['Before the real test,\ntake it 115 times.','진짜 시험 전에,\n115번 먼저.','Trước khi thi thật,\nhãy thi thử 115 lần.','Sebelum ujian asli,\ncoba dulu 115 kali.','ก่อนสอบจริง\nลองสอบก่อน 115 ครั้ง','Bago ang totoong exam,\nsubukan muna nang 115 beses.','正式考試前，\n先考 115 次。','တကယ့်စာမေးပွဲမတိုင်ခင်\n115 ကြိမ် အရင်ဖြေကြည့်ပါ။','वास्तविक परीक्षाअघि\n115 पटक अभ्यास परीक्षा दिनुहोस्।']
+X['zadd'] = ['No ads · unlimited hearts · 15 textbooks','광고 없음 · 하트 무제한 · 교재 15권','Không quảng cáo · tim không giới hạn · 15 giáo trình','Tanpa iklan · nyawa tanpa batas · 15 buku','ไม่มีโฆษณา · หัวใจไม่จำกัด · ตำรา 15 เล่ม','Walang ads · walang limitasyong puso · 15 aklat','沒有廣告・愛心無限・課本 15 本','ကြော်ငြာမပါ၊ အသည်း အကန့်အသတ်မရှိ၊ စာအုပ် 15 အုပ်','विज्ञापन छैन · असीमित मुटु · 15 पुस्तक']
 SEC = f"""<!--premium--><section class="prem pad" id="premium"><div class="wrap">
-  <h2 class="zt jp rv">Yuri Premium</h2>
-  <div class="zbig jp rv d1" id="zbig" role="timer"></div>
-  <p class="zfr rv d2" data-i="zone1">{X['zone1'][0]}</p>
-  <ul class="zst rv">
-    <li><b class="jp">115</b><span data-i="zmk">{X['zmk'][0]}</span></li>
-    <li><b class="jp">0</b><span data-i="r9">{en['r9']}</span></li>
-    <li><b class="jp">∞</b><span data-i="r8">{en['r8']}</span></li>
-  </ul>
+  <div class="zhk">
+    <div class="zht"><span class="zt jp rv">Yuri Premium</span><h2 class="rv d1" data-i="zhook">{X['zhook'][0]}</h2><p class="zad rv d2" data-i="zadd">{X['zadd'][0]}</p></div>
+    <div class="zpass"><span class="zgk jp" aria-hidden="true">合格</span><img class="zrep" data-k="card" alt="" width="540" height="960" loading="lazy"></div>
+  </div>
   <div class="zbuy rv">
     <div class="zpx">
       <span class="zotag" data-i="o1">{X['o1'][0]}</span>
       <span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span>
       <strong data-zp="3"></strong>
       <small id="zrn"></small>
+    </div>
+    <div class="zsd">
+      <div class="zbig jp" id="zbig" role="timer"></div>
       <ul class="zot"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li><li><span data-i="pj">{en['pj']}</span><b data-zp="4"></b></li></ul>
     </div>
-    <div class="zphw"><div class="phone"><img data-k="je_res" alt="" width="540" height="1168" loading="lazy"></div></div>
   </div>
+  <p class="zfr rv" data-i="zone1">{X['zone1'][0]}</p>
 </div></section><!--/premium-->
 """
 CSS = open('tools/premium.css', encoding='utf-8').read()
