@@ -149,7 +149,8 @@ OLD = {  # key: (old text piece, new text piece); the old piece is found once pe
 'my':{'f4p':('N5 မှ N1 အထိ အဆင့်တိုင်း 5 စုံစီ၊ နားထောင်ခြင်း ပါဝင်တဲ့ JLPT စမ်းသပ်စာမေးပွဲ 25 စုံကို','နားထောင်ခြင်း ပါဝင်တဲ့ JLPT စမ်းသပ်စာမေးပွဲ 90 စုံ (N5 10 စုံ၊ N4–N1 အဆင့်တိုင်း 20 စုံစီ) ကို'),'f5p':('စမ်းသပ်စာမေးပွဲ 18 စုံ','စမ်းသပ်စာမေးပွဲ 25 စုံ'),'a7':('စမ်းသပ်စာမေးပွဲ 18 စုံ','စမ်းသပ်စာမေးပွဲ 25 စုံ'),'b2s':('JLPT 25 ကြိမ်နဲ့ JFT-Basic 18 ကြိမ်','JLPT 90 စုံနဲ့ JFT-Basic 25 စုံ')},
 'ne':{'f4p':('N5 देखि N1 सम्म हरेक लेभलमा 5 वटा गरी सुनाइसहितका 25 वटा JLPT नमुना परीक्षा','सुनाइसहितका 90 वटा JLPT नमुना परीक्षा (N5 मा 10, N4–N1 हरेक तहमा 20)'),'f5p':('18 वटा JFT-Basic','25 वटा JFT-Basic'),'a7':('18 वटा JFT-Basic','25 वटा JFT-Basic'),'b2s':('JLPT 25 र JFT-Basic 18 परीक्षा','JLPT 90 र JFT-Basic 25 परीक्षा')},
 }
-NOTE = {'en':' You have {0} now and all {1} from the next update.','ko':' 지금은 {0}회, 다음 업데이트부터 {1}회예요.','vi':' Hiện có {0} đề, từ bản cập nhật tới sẽ có đủ {1} đề.','id':' Sekarang ada {0}, dan mulai pembaruan berikutnya menjadi {1}.','th':' ตอนนี้มี {0} ชุด และจะครบ {1} ชุดตั้งแต่อัปเดตครั้งถัดไป','tl':' {0} ang nasa app ngayon, at magiging {1} simula sa susunod na update.','zt':'目前有 {0} 回，下次更新起增加到 {1} 回。','my':' အခု {0} စုံ ရှိပြီး နောက်အပ်ဒိတ်ကစပြီး {1} စုံ ဖြစ်ပါမယ်။','ne':' अहिले {0} वटा छन्, अर्को अपडेटदेखि {1} वटा हुन्छन्।'}
+NOTE_OLD = {'en':' You have {0} now and all {1} from the next update.','ko':' 지금은 {0}회, 다음 업데이트부터 {1}회예요.','vi':' Hiện có {0} đề, từ bản cập nhật tới sẽ có đủ {1} đề.','id':' Sekarang ada {0}, dan mulai pembaruan berikutnya menjadi {1}.','th':' ตอนนี้มี {0} ชุด และจะครบ {1} ชุดตั้งแต่อัปเดตครั้งถัดไป','tl':' {0} ang nasa app ngayon, at magiging {1} simula sa susunod na update.','zt':'目前有 {0} 回，下次更新起增加到 {1} 回。','my':' အခု {0} စုံ ရှိပြီး နောက်အပ်ဒိတ်ကစပြီး {1} စုံ ဖြစ်ပါမယ်။','ne':' अहिले {0} वटा छन्, अर्को अपडेटदेखि {1} वटा हुन्छन्।'}
+NOTE = {'en': ' You have {0} now and all {1} from January 15.', 'ko': ' 지금은 {0}회, 1월 15일부터 {1}회예요.', 'vi': ' Hiện có {0} đề, từ ngày 15 tháng 1 sẽ có đủ {1} đề.', 'id': ' Sekarang ada {0}, dan mulai 15 Januari menjadi {1}.', 'th': ' ตอนนี้มี {0} ชุด และจะครบ {1} ชุดตั้งแต่ 15 มกราคม', 'tl': ' {0} ang nasa app ngayon, at magiging {1} simula sa Enero 15.', 'zt': '目前有 {0} 回，1月15日起增加到 {1} 回。', 'my': ' အခု {0} စုံ ရှိပြီး ဇန်နဝါရီ 15 ကစပြီး {1} စုံ ဖြစ်ပါမယ်။', 'ne': ' अहिले {0} वटा छन्, जनवरी 15 देखि {1} वटा हुन्छन्।'}   # the day Premium starts (owner, 2026-12-30)
 REC = {'en':' Listening uses recorded audio.','ko':' 청해는 녹음 음성으로 나와요.','vi':' Phần nghe dùng giọng đọc thu âm.','id':' Bagian menyimak memakai audio rekaman.','th':' พาร์ตการฟังใช้เสียงที่บันทึกไว้','tl':' Recorded na audio ang ginagamit sa pakikinig.','zt':'聽解使用錄音語音。','my':' နားထောင်ခြင်းမှာ အသံသွင်းထားတဲ့ အသံကို သုံးပါတယ်။','ne':' सुनाइमा रेकर्ड गरिएको आवाज प्रयोग हुन्छ।'}
 F5C = {'en':'Listening included','ko':'청해 포함','vi':'Có phần nghe','id':'Ada bagian menyimak','th':'มีพาร์ตการฟัง','tl':'May pakikinig','zt':'含聽解','my':'နားထောင်ခြင်း ပါဝင်','ne':'सुनाइसहित'}
 def counts(D):
@@ -158,7 +159,7 @@ def counts(D):
         for k, (a, b) in OLD[l].items():
             if b not in t[k]: assert t[k].count(a) == 1, (l, k); t[k] = t[k].replace(a, b)
         for k, x, y in (('f4p', 25, 90), ('f5p', 18, 25), ('nn', 43, 115)):
-            n = NOTE[l].format(x, y); t[k] = '' if k == 'nn' else t[k].replace(REC[l], '').replace(n, '')
+            n = NOTE[l].format(x, y); t[k] = '' if k == 'nn' else t[k].replace(REC[l], '').replace(n, '').replace(NOTE_OLD[l].format(x, y), '').replace(NOTE_OLD[l].format(x, y).strip(), '')
             if not LIVE: t[k] = (t[k] + n).strip()
         t['f5c'] = F5C[l]
     D['my']['f1p'] = D['my']['f1p'].replace('ကွန်ဗီးနီးယန့်စတိုး', 'ကွန်ဗီနီစတိုးဆိုင်')
