@@ -106,11 +106,13 @@ JS = '''/*premium-js*/
 var ZP=%s,ZAT=%s,ZSOON="%s",zt0=0;
 var ZMON=%s;
 function zSoon(l,d){var a=ZSOON.split("-");d=d||new Date(+a[0],a[1]-1,1);if(l==="vi")return"tháng "+(d.getMonth()+1)+"/"+d.getFullYear();if(ZMON[l])return d.getFullYear()+" "+ZMON[l][d.getMonth()];return d.toLocaleDateString({zt:"zh-Hant-TW",tl:"fil",th:"th-TH-u-ca-gregory-nu-latn"}[l]||l,{year:"numeric",month:"long"})}
+/* no date yet: "soon" (owner, Dec 30 2026) */
+var ZSOONT={en:"Coming soon",ko:"곧 시작돼요",vi:"Sắp ra mắt",id:"Segera hadir",th:"เร็ว ๆ นี้",tl:"Malapit na",zt:"即將推出",my:"မကြာမီ",ne:"छिट्टै"};
 function zPaint(){var t=T[cur],left=ZAT-Date.now(),on=ZAT>0&&left>0,b=$("zbig");if(!b)return;
  var d=Math.floor(left/864e5),p=function(x){return String(x).padStart(2,"0")},ck=p(Math.floor(left%%864e5/36e5))+":"+p(Math.floor(left%%36e5/6e4))+":"+p(Math.floor(left%%6e4/1e3));
- b.className="zbig"+(on?" n mono":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":zSoon(cur);
+ b.className="zbig"+(on?" n mono":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":ZSOONT[cur];
  
- var z=$("zpill"),s=document.createElement("span");z.textContent="Premium";s.textContent=on?(d>0?"D-"+d:"D-DAY"):ZAT>0?t.znow:t.zsoon.replace("{0}",zSoon(cur));z.append(s);
+ var z=$("zpill"),s=document.createElement("span");z.textContent="Premium";s.textContent=on?(d>0?"D-"+d:"D-DAY"):ZAT>0?t.znow:ZSOONT[cur];z.append(s);
  clearTimeout(zt0);if(on)zt0=setTimeout(zPaint,1000-Date.now()%%1000)}
 function zSet(){document.querySelectorAll("[data-zp]").forEach(function(e){e.textContent=ZP[cur][+e.getAttribute("data-zp")]});$("zrn").textContent=T[cur].zrn.replace("{0}",ZP[cur][2]);zPaint()}
 /* kana rain, as on the app's Premium screen: 30 fps, only while it is on the screen; a still picture for reduced motion */

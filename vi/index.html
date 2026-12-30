@@ -724,11 +724,13 @@ var Q=[{"s": ["図書館", "で", "勉強します。"], "o": ["に", "で", "�
 var ZP={"en": ["US$8.99", "US$22.99", "US$39.99", "US$29.99", "US$8.99", "US$10", "US$107.88"], "ko": ["₩13,000", "₩31,000", "₩48,000", "₩38,000", "₩13,000", "₩10,000", "₩156,000"], "vi": ["149.000 ₫", "369.000 ₫", "749.000 ₫", "599.000 ₫", "149.000 ₫", "150.000 ₫", "1.788.000 ₫"], "id": ["Rp79.000", "Rp169.000", "Rp349.000", "Rp269.000", "Rp89.000", "Rp80.000", "Rp948.000"], "th": ["฿249", "฿649", "฿1,090", "฿890", "฿249", "฿200", "฿2,988"], "tl": ["₱299", "₱749", "₱1,790", "₱1,390", "₱329", "₱400", "₱3,588"], "zt": ["NT$290", "NT$650", "NT$1,090", "NT$890", "NT$290", "NT$200", "NT$3,480"], "my": ["US$2.99", "US$6.99", "US$19.99", "US$14.99", "US$3.99", "US$5", "US$35.88"], "ne": ["US$2.99", "US$6.99", "US$19.99", "US$14.99", "US$3.99", "US$5", "US$35.88"]},ZAT=0,ZSOON="2027-01",zt0=0;
 var ZMON={"my": ["ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်", "ဇူလိုင်", "ဩဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"], "ne": ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"]};
 function zSoon(l,d){var a=ZSOON.split("-");d=d||new Date(+a[0],a[1]-1,1);if(l==="vi")return"tháng "+(d.getMonth()+1)+"/"+d.getFullYear();if(ZMON[l])return d.getFullYear()+" "+ZMON[l][d.getMonth()];return d.toLocaleDateString({zt:"zh-Hant-TW",tl:"fil",th:"th-TH-u-ca-gregory-nu-latn"}[l]||l,{year:"numeric",month:"long"})}
+/* no date yet: "soon" (owner, Dec 30 2026) */
+var ZSOONT={en:"Coming soon",ko:"곧 시작돼요",vi:"Sắp ra mắt",id:"Segera hadir",th:"เร็ว ๆ นี้",tl:"Malapit na",zt:"即將推出",my:"မကြာမီ",ne:"छिट्टै"};
 function zPaint(){var t=T[cur],left=ZAT-Date.now(),on=ZAT>0&&left>0,b=$("zbig");if(!b)return;
  var d=Math.floor(left/864e5),p=function(x){return String(x).padStart(2,"0")},ck=p(Math.floor(left%864e5/36e5))+":"+p(Math.floor(left%36e5/6e4))+":"+p(Math.floor(left%6e4/1e3));
- b.className="zbig"+(on?" n mono":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":zSoon(cur);
+ b.className="zbig"+(on?" n mono":"");b.textContent=on?p(d)+":"+ck:ZAT>0?"Open":ZSOONT[cur];
  
- var z=$("zpill"),s=document.createElement("span");z.textContent="Premium";s.textContent=on?(d>0?"D-"+d:"D-DAY"):ZAT>0?t.znow:t.zsoon.replace("{0}",zSoon(cur));z.append(s);
+ var z=$("zpill"),s=document.createElement("span");z.textContent="Premium";s.textContent=on?(d>0?"D-"+d:"D-DAY"):ZAT>0?t.znow:ZSOONT[cur];z.append(s);
  clearTimeout(zt0);if(on)zt0=setTimeout(zPaint,1000-Date.now()%1000)}
 function zSet(){document.querySelectorAll("[data-zp]").forEach(function(e){e.textContent=ZP[cur][+e.getAttribute("data-zp")]});$("zrn").textContent=T[cur].zrn.replace("{0}",ZP[cur][2]);zPaint()}
 /* kana rain, as on the app's Premium screen: 30 fps, only while it is on the screen; a still picture for reduced motion */
