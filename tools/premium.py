@@ -158,7 +158,7 @@ def counts(D):
         t = D[l]
         for k, (a, b) in OLD[l].items():
             if b not in t[k]: assert t[k].count(a) == 1, (l, k); t[k] = t[k].replace(a, b)
-        for k, x, y in (('f4p', 25, 90), ('f5p', 18, 25), ('nn', 43, 115)):
+        for k, x, y in (('f4p', 25, 90), ('f5p', 18, 25), ('a7', 18, 25), ('nn', 43, 115)):
             n = NOTE[l].format(x, y); t[k] = '' if k == 'nn' else t[k].replace(REC[l], '').replace(n, '').replace(NOTE_OLD[l].format(x, y), '').replace(NOTE_OLD[l].format(x, y).strip(), '')
             if not LIVE: t[k] = (t[k] + n).strip()
         t['f5c'] = F5C[l]

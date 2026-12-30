@@ -179,27 +179,26 @@ async def g_je(c):
   await c.js(CLEAN2, wait=200); await c.js("()=>window.scrollTo(0,0)", wait=300)
   await c.shot('je_res', clean=False)
   await c.js("()=>window.scrollTo(0, 560)", wait=400)
-  await c.shot('je_res2', clean=False)
   url = await c.js("async ()=>{ const cv = await shDraw('exam', exCard()); return cv.toDataURL('image/jpeg', 0.92); }", wait=0)
   import base64 as _b64; open(f'{_lib.SHOTS}/card.jpg', 'wb').write(_b64.b64decode(url.split(',')[1])); print('shot card')
   await c.pg.click('[data-rzty]'); await c.pg.wait_for_timeout(5000)   # the 'words added to review' toast must be gone
   await c.js(CLEAN2, wait=200)
   await c.js("""()=>{ const x = document.querySelector('.rv-x, .mk-rx, .rv-ex, [class*=expl]'); const q = [...document.querySelectorAll('.screen .card, .screen section')].find(e=>/×|✕/.test(e.textContent)); window.scrollTo(0,0); }""", wait=300)
-  await c.js("()=>{ const e=[...document.querySelectorAll('.mk-exp,.jx-ex,.je-rv *')].filter(x=>x.children.length<30&&/=|せいかく/.test(x.innerText||'')&&x.innerText.length>90).pop(); if(e){ const d=e.getBoundingClientRect().bottom-innerHeight+16; if(d>0) window.scrollBy(0,d); } }", wait=300)
+  await c.js("()=>{ window.scrollTo(0,0); const s=document.querySelector('.screen'); if (s) s.scrollTop=0; }", wait=300)
   await c.shot('je_rv', clean=False)
 GROUPS.append(('je', g_je))
 
 async def g_gbook(c):   # Dec 16 2026: grammar book page (N4 〜ために)
   await page(c)
   await c.js("""async ()=>{ if (!window.GBK){ await new Promise(r=>{ const sc=document.createElement('script'); sc.src='gbook.js'; sc.onload=r; document.head.appendChild(sc); }); }
-    const A = jItems('grammar','N4'), k = A.findIndex(it=>it[0]==='〜ために'); let u = 0; for (; u < setCount('grammar','N4'); u++){ const [a,b] = setRange('grammar','N4',u); if (k >= a && k < b) break; }
-    const [a] = setRange('grammar','N4',u); S.gbAdT = Date.now(); window.gbToc('N4'); gbPage(u, k - a); window.scrollTo(0,0); return k; }""", wait=1500)
+    const A = GBV.items('N4'), k = A.findIndex(it=>it[0]==='〜ために'); let u = 0, a = 0; for (; u < GBV.units('N4'); u++){ const r = GBV.range('N4',u); if (k >= r[0] && k < r[1]){ a = r[0]; break; } }
+    S.gbAdT = Date.now(); window.gbToc('N4'); gbPage(u, k - a); window.scrollTo(0,0); return k; }""", wait=1500)
   await c.js("()=>{ document.querySelectorAll('.scrim,.toast,.coach,.exg').forEach(x=>x.remove()); window.scrollTo(0,0); }", wait=300)
   await c.shot('gbook')
   await c.js("()=>{ const b = document.querySelector('.gp-mb.know'); b && b.click(); }", wait=500)
   await c.js("()=>{ document.querySelectorAll('.scrim,.toast,.coach,.tro-toast').forEach(x=>x.remove()); const m = document.querySelector('.gp-mkb') || document.querySelector('.gp-mb'), nav = document.querySelector('.gp-nav'); const r = m.getBoundingClientRect(); window.scrollBy(0, r.bottom - (innerHeight - (nav ? nav.offsetHeight : 0)) + 14); }", wait=400)
   await c.js("()=>document.querySelectorAll('.scrim,.toast,.coach,.tro-toast').forEach(x=>x.remove())", wait=100)
-  await c.js("()=>{ const T=66, x=[...document.querySelectorAll('.gp-ex')].find(e=>e.getBoundingClientRect().top>=T-2); if (x){ const s=document.querySelector('.screen')||document.body; s.style.paddingBottom='500px'; window.scrollBy(0, x.getBoundingClientRect().top-T-4); } }", wait=300)
+  await c.js("()=>{ const T=66, x=[...document.querySelectorAll('.gp-ex')][1] || document.querySelector('.gp-ex'); const s=document.querySelector('.screen')||document.body; s.style.paddingBottom='500px'; window.scrollBy(0, x.getBoundingClientRect().top-T-4); }", wait=300)
   await c.shot('gbook2')
 GROUPS.append(('gbook', g_gbook))
 
