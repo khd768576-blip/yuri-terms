@@ -9,19 +9,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the line under a link card: messengers cut anything longer than about two short lines (owner, Dec 26 2026: only the core)
 CARD = {'en': 'JLPT·JFT mock tests · pass chance', 'ko': 'JLPT·JFT 모의고사 · 합격 예측', 'vi': 'Đề thi thử JLPT·JFT', 'id': 'Simulasi ujian JLPT·JFT', 'th': 'ข้อสอบจำลอง JLPT·JFT', 'tl': 'JLPT·JFT mock test', 'zt': 'JLPT·JFT 模擬考 · 合格預測', 'my': 'JLPT·JFT စမ်းသပ်စာမေးပွဲ', 'ne': 'JLPT·JFT नमुना परीक्षा'}
 L = {  # site code: (html lang, og:locale, title, short description, headline word)
- "en": ("en", "en_US", "Japanese with Yuri: JLPT & JFT", "Free: 25 JLPT N5–N1 mock tests + 18 JFT-Basic · pass chance & weak spots", "Mock tests"),
- "ko": ("ko", "ko_KR", "일본어 JLPT·JFT 모의고사 · Yuri", "무료 JLPT N5~N1 모의고사 25회·JFT 18회 · 합격 예측·약점 분석 · 9개 언어 해설", "모의고사"),
- "vi": ("vi", "vi_VN", "Học tiếng Nhật JFT·JLPT · Yuri", "18 đề thi thử JFT-Basic cho Kỹ năng đặc định + 25 đề JLPT N5–N1 · miễn phí", "Đề thi thử"),
+ "en": ("en", "en_US", "Japanese with Yuri: JLPT & JFT", "90 JLPT N5–N1 mock tests + 25 JFT-Basic · pass chance & weak spots", "Mock tests"),
+ "ko": ("ko", "ko_KR", "일본어 JLPT·JFT 모의고사 · Yuri", "JLPT N5~N1 모의고사 90회·JFT 25회 · 합격 예측·약점 분석 · 9개 언어 해설", "모의고사"),
+ "vi": ("vi", "vi_VN", "Học tiếng Nhật JFT·JLPT · Yuri", "25 đề thi thử JFT-Basic cho Kỹ năng đặc định + 90 đề JLPT N5–N1 · có giải thích", "Đề thi thử"),
  "id": ("id", "id_ID", "Belajar Bahasa Jepang JFT·JLPT", "18 simulasi JFT-Basic (SSW/Tokutei Ginou) + 25 JLPT N5–N1 · pembahasan Indonesia", "Simulasi ujian"),
- "th": ("th", "th_TH", "ภาษาญี่ปุ่น JLPT·JFT · Yuri", "ฟรี ข้อสอบจำลอง JLPT N5–N1 25 ชุด + JFT-Basic 18 ชุด · ทำนายผล วิเคราะห์จุดอ่อน", "ข้อสอบจำลอง"),
- "tl": ("fil", "fil_PH", "Japanese with Yuri: JLPT & JFT", "Libreng 25 JLPT N5–N1 mock test + 18 JFT-Basic · tsansang pumasa at kahinaan", "Mock test"),
- "zt": ("zh-Hant-TW", "zh_TW", "日文 JLPT·JFT 模擬考 · Yuri", "免費 JLPT N5–N1 模擬考 25 回 + JFT-Basic 18 回 · 合格預測與弱項分析 · 中文解說", "模擬考"),
+ "th": ("th", "th_TH", "ภาษาญี่ปุ่น JLPT·JFT · Yuri", "ข้อสอบจำลอง JLPT N5–N1 90 ชุด + JFT-Basic 25 ชุด · ทำนายผล วิเคราะห์จุดอ่อน", "ข้อสอบจำลอง"),
+ "tl": ("fil", "fil_PH", "Japanese with Yuri: JLPT & JFT", "90 JLPT N5–N1 mock test + 25 JFT-Basic · tsansang pumasa at kahinaan", "Mock test"),
+ "zt": ("zh-Hant-TW", "zh_TW", "日文 JLPT·JFT 模擬考 · Yuri", "JLPT N5–N1 模擬考 90 回 + JFT-Basic 25 回 · 合格預測與弱項分析 · 中文解說", "模擬考"),
  "my": ("my", "my_MM", "ဂျပန်စာ JLPT·JFT · Yuri", "JLPT N5–N1 စမ်းသပ်စာမေးပွဲ 25 စုံ၊ JFT-Basic 18 စုံ · အောင်နိုင်ခြေ၊ အားနည်းချက်", "စမ်းသပ်စာမေးပွဲ"),
- "ne": ("ne", "ne_NP", "Japanese with Yuri: JLPT & JFT", "निःशुल्क 25 JLPT N5–N1 नमुना परीक्षा + 18 JFT-Basic · पास सम्भावना र कमजोरी", "नमुना परीक्षा"),
+ "ne": ("ne", "ne_NP", "Japanese with Yuri: JLPT & JFT", "90 JLPT N5–N1 नमुना परीक्षा + 25 JFT-Basic · पास सम्भावना र कमजोरी", "नमुना परीक्षा"),
 }
 FONT = {"ne": "'FreeSans'", "my": "'Noto Sans Myanmar'", "zt": "'Noto Sans CJK TC'", "th": "'Loma'"}
 SITE = "https://withyuri.app"
-V = "1226b"
+V = "261231"
 FREE = {"en":"FREE","ko":"무료","vi":"Miễn phí","id":"Gratis","th":"ฟรี","tl":"Libre","zt":"免費","my":"အခမဲ့","ne":"निःशुल्क"}
 T = json.JSONDecoder().raw_decode((lambda h: h[h.index("var T={") + 6:])(open(os.path.join(ROOT, "home.html"), encoding="utf-8").read()))[0]   # the strengths come from the homepage texts (k2p, k3h)
 

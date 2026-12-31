@@ -167,6 +167,8 @@ def strip(s, a, b): return re.sub(re.escape(a) + r'.*?' + re.escape(b) + r'\n?',
 for f in ['home.html'] + sorted(glob.glob('??/index.html')):
     s = open(f, encoding='utf-8').read()
     if 'var T={"en"' not in s: continue
+    if LIVE:   # the English text written in the page itself (search engines read it)
+        for x in (NOTE['en'].format(25, 90), NOTE['en'].format(18, 25)): s = s.replace(x, '')
     s = strip(s, '<!--premium-->', '<!--/premium-->'); s = strip(s, '/*premium*/', '/*/premium*/'); s = strip(s, '/*premium-js*/', '/*/premium-js*/')
     s = strip(s, '<!--zpill-->', '<!--/zpill-->'); s = strip(s, '<!--zq-->', '<!--/zq-->'); s = strip(s, '<!--zn-->', '<!--/zn-->'); s = s.replace('zSet();/*z*/', '')
     def one(a, b, n=1):
