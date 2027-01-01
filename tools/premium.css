@@ -28,7 +28,7 @@
 .zbig{margin-top:20px;padding-top:20px;border-top:1px solid #7DE0B829;font-size:clamp(24px,7vw,34px);line-height:1.4;font-weight:700;color:var(--k-ink)}
 .zbig.n{font-size:clamp(33px,9.6vw,48px);letter-spacing:.01em;color:var(--k-m);text-shadow:0 0 22px #7DE0B855;white-space:nowrap}
 .zot{list-style:none;margin:0;padding:0 18px}
-.zot li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0}.zot span{font-size:16px;line-height:1.4;color:var(--k-mut)}.zot b{font-size:18px;font-weight:700;white-space:nowrap}
+.zot li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0}.zot span{font-size:16px;line-height:1.4;color:var(--k-mut)}.zot b{font-size:18px;font-weight:700;white-space:nowrap}.zot small{display:block;font-size:13px;opacity:.8}
 /* features: icon, name, one short line */
 .zot{background:#0B110Feb;box-shadow:0 0 22px 20px #0B110Feb}
 .zft{list-style:none;margin:84px 0 0;padding:0;display:grid;gap:34px;background:#0B110Feb;box-shadow:0 0 22px 20px #0B110Feb}

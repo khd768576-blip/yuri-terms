@@ -92,12 +92,18 @@ X['ztax'] = ["Tax may be added in some countries. Google Play shows the final pr
 FEAT = '<ul class="zft">' + ''.join(f'<li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true">{IC[t]}</svg><h3 data-i="{t}">{X[t][0]}</h3><p data-i="{u}">{X[u][0]}</p></li>' for t, u in (('zb0', 'zmn'), ('zb1', 'fc3'), ('fa2s', 'gf_c'), ('fwk_t', 'gf_w'), ('zb3', 'gf_h'), ('zb2', 'gf_a'))) + f"""</ul>
   <div class="zjf rv" id="jftpass"><div><h3>JFT <span>Pass</span></h3><p class="zjs" data-i="fsub_jf">{X['fsub_jf'][0]}</p><ul class="zben">{sp('zj25', 'li')}{sp('zb2', 'li')}</ul></div>
     <div class="zjb"><div class="zjp"><strong data-zp="4"></strong>{sp('zj3')}</div><small data-i="fpl_j3s">{X['fpl_j3s'][0]}</small></div></div>"""
+# the launch discount ended 2027-01-01 15:46 (owner): list prices only. --three adds the 3-year plan (from app version 126 on): 2 x the yearly price, one payment.
+X['p3y'] = ['3 years','3년','3 năm','3 tahun','3 ปี','3 taon','3 年','3 နှစ်','3 वर्ष']
+THREE = {'en':'US$79.99','ko':'₩96,000','vi':'1.498.000 ₫','id':'Rp698.000','th':'฿2,180','tl':'₱3,580','zt':'NT$2,180','my':'US$39.99','ne':'US$39.99'}
+for l in P: P[l].append(THREE[l])
+Y3 = f'<li><span><span data-i="p3y">{X["p3y"][0]}</span><small data-i="fpl_j3s">{X["fpl_j3s"][0]}</small></span><b data-zp="7"></b></li>' if '--three' in sys.argv else ''
+X.pop('o1', None)
 SEC = f"""<!--premium--><section class="prem" id="premium">
   <div class="zrw" aria-hidden="true"><canvas id="zrain"></canvas></div><div class="zhero"><div class="zorb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.3 3.6L12 5.5l4.2 6.1L20.5 8l-1.7 10H5.2z"/></svg></div>
     <div class="zttl"><h2>Yuri <span>Premium</span></h2><p data-i="zhook">{X['zhook'][0]}</p></div></div>
   <div class="wrap zwr"><div class="zmain">
-    <div class="zbuy rv"><span class="zotag" data-i="o1">{X['o1'][0]}</span><span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span><strong data-zp="3"></strong><small id="zrn"></small><div class="zbig" id="zbig" role="timer"></div></div>
-    <ul class="zot rv d1"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li></ul>
+    <div class="zbuy rv"><span class="zyr"><span data-i="p1y">{en['p1y']}</span></span><strong data-zp="2"></strong><small id="zrn"></small><div class="zbig" id="zbig" role="timer"></div></div>
+    <ul class="zot rv d1">{Y3}<li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li></ul>
     <p class="ztax rv d1" data-i="ztax">{X['ztax'][0]}</p>
   </div>
   {FEAT}
