@@ -53,4 +53,5 @@ html[lang=my] .prem :is(.zben li,.zttl p,.zbig,.zotag,h3,.zft p,.zjs),html[lang=
 html[lang=id] .zbuy>strong{font-size:clamp(44px,13vw,60px)}
 html[lang=my] .zjf h3,html[lang=ne] .zjf h3,html[lang=th] .zjf h3{font-size:36px;line-height:1.2}
 @media (prefers-reduced-motion:reduce){.zorb::before{animation:none}}
+.ztax{margin:14px auto 0;width:fit-content;text-align:center;font-size:14px;line-height:1.6;color:var(--k-mut);background:#0B110Feb;box-shadow:0 0 14px 12px #0B110Feb;text-wrap:balance}@media(min-width:860px){.ztax{grid-column:2}}
 /*/premium*/

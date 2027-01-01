@@ -87,6 +87,8 @@ IC = {'zb0': '<path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H
  'zb2': '<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>'}
 IC['zb1'] = '<path d="M12 6.500C9.800 5.200 7 4.700 3.500 5v13.500c3.500-.3 6.300.200 8.500 1.500 2.200-1.300 5-1.800 8.500-1.500V5c-3.500-.300-6.300.200-8.500 1.500zM12 6.500V20"/>'
 for k in ('fpc_b_sec', 'fpc_h_sec', 'fpc_cut', 'fpc_okc', 'fpc_today', 'fpc_t1', 'fpc_t2', 'fpc_under', 'fpc_fail', 'fwk_cta', 'fsub_p', 'ffree', 'fj1', 'fj2', 'fj3', 'fj4', 'fj_ok', 'fj_rs', 'fw1', 'fw2', 'fw3', 'gh2', 'gh4', 'g6', 'g115', 'zmk', 'fc2s', 'zrep', 'zrep_ok', 'zrep_s', 'zs_lk', 'zs_rd', 'zs_ls', 'zb4'): X.pop(k, None)
+# same line as on the app's buy screen: Google adds tax on top in Indonesia and some other countries
+X['ztax'] = ["Tax may be added in some countries. Google Play shows the final price before you pay.", "나라에 따라 세금이 더해질 수 있어요. 최종 금액은 결제하기 전에 Google Play에 나와요.", "Ở một số quốc gia, giá có thể được cộng thêm thuế. Google Play hiển thị số tiền cuối cùng trước khi bạn thanh toán.", "Di beberapa negara, harga dapat ditambah pajak. Google Play menampilkan jumlah akhir sebelum Anda membayar.", "บางประเทศอาจมีภาษีเพิ่ม Google Play จะแสดงราคาสุดท้ายก่อนชำระเงิน", "Maaaring may dagdag na buwis sa ilang bansa. Ipapakita ng Google Play ang huling halaga bago ka magbayad.", "部分國家可能會另加稅金。付款前，Google Play 會顯示最終金額。", "နိုင်ငံအချို့မှာ အခွန် ထပ်ပေါင်းနိုင်ပါတယ်။ ငွေမပေးချေခင် Google Play မှာ နောက်ဆုံးကျသင့်ငွေကို ပြပါမယ်။", "केही देशमा कर थपिन सक्छ। भुक्तानी गर्नुअघि Google Play ले अन्तिम रकम देखाउँछ।"]
 FEAT = '<ul class="zft">' + ''.join(f'<li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true">{IC[t]}</svg><h3 data-i="{t}">{X[t][0]}</h3><p data-i="{u}">{X[u][0]}</p></li>' for t, u in (('zb0', 'zmn'), ('zb1', 'fc3'), ('fa2s', 'gf_c'), ('fwk_t', 'gf_w'), ('zb3', 'gf_h'), ('zb2', 'gf_a'))) + f"""</ul>
   <div class="zjf rv" id="jftpass"><div><h3>JFT <span>Pass</span></h3><p class="zjs" data-i="fsub_jf">{X['fsub_jf'][0]}</p><ul class="zben">{sp('zj25', 'li')}{sp('zb2', 'li')}</ul></div>
     <div class="zjb"><div class="zjp"><strong data-zp="4"></strong>{sp('zj3')}</div><small data-i="fpl_j3s">{X['fpl_j3s'][0]}</small></div></div>"""
@@ -96,6 +98,7 @@ SEC = f"""<!--premium--><section class="prem" id="premium">
   <div class="wrap zwr"><div class="zmain">
     <div class="zbuy rv"><span class="zotag" data-i="o1">{X['o1'][0]}</span><span class="zyr"><span data-i="p1y">{en['p1y']}</span> <s data-zp="2"></s></span><strong data-zp="3"></strong><small id="zrn"></small><div class="zbig" id="zbig" role="timer"></div></div>
     <ul class="zot rv d1"><li><span data-i="p1m">{en['p1m']}</span><b data-zp="0"></b></li><li><span data-i="p3m">{en['p3m']}</span><b data-zp="1"></b></li></ul>
+    <p class="ztax rv d1" data-i="ztax">{X['ztax'][0]}</p>
   </div>
   {FEAT}
   <p class="zfr rv" data-i="zone1">{X['zone1'][0]}</p></div>
