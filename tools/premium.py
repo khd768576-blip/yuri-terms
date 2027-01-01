@@ -97,7 +97,10 @@ X['p3y'] = ['3 years','3년','3 năm','3 tahun','3 ปี','3 taon','3 年','3 �
 THREE = {'en':'US$91.99','ko':'₩110,000','vi':'1.720.000 ₫','id':'Rp803.000','th':'฿2,510','tl':'₱4,120','zt':'NT$2,510','my':'US$45.99','ne':'US$45.99'}
 for l in P: P[l].append(THREE[l])
 Y3 = f'<li><span><span data-i="p3y">{X["p3y"][0]}</span><small data-i="fpl_j3s">{X["fpl_j3s"][0]}</small></span><b data-zp="7"></b></li>' if '--three' in sys.argv else ''
-X.pop('o1', None)
+for k in ('o1', 'o2'): X[k] = [''] * 9   # old launch wording: blank, so it leaves the page data too
+for l in P:
+    P[l][3] = P[l][2]
+    for k in ('plaunch', 'plaunch2'): T[l][K.index(k)] = ''
 SEC = f"""<!--premium--><section class="prem" id="premium">
   <div class="zrw" aria-hidden="true"><canvas id="zrain"></canvas></div><div class="zhero"><div class="zorb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.3 3.6L12 5.5l4.2 6.1L20.5 8l-1.7 10H5.2z"/></svg></div>
     <div class="zttl"><h2>Yuri <span>Premium</span></h2><p data-i="zhook">{X['zhook'][0]}</p></div></div>
